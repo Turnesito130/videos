@@ -121,7 +121,7 @@ function drawArchitectureScene(s,index,t,captionOverride,progress){
  c.restore();
  // editorial overlays
  c.fillStyle='#10212a';c.fillRect(0,0,W,H*.16);c.fillStyle='#fff';c.font='700 '+Math.round(Math.min(34,W*.035))+'px system-ui';c.fillText((s.title||'PROYECTO').toUpperCase().slice(0,48),W*.055,H*.095);
- c.fillStyle='#10212add';c.fillRect(W*.045,H*.76,W*.91,H*.17);c.fillStyle='#fff';c.font='400 '+Math.round(Math.min(25,W*.024))+'px system-ui';wrapText(c,captionOverride===null?(s.narration||''):captionOverride,W*.07,H*.815,W*.86,Math.max(26,H*.04),2);
+ c.fillStyle='#10212add';c.fillRect(W*.045,H*.76,W*.91,H*.17);c.fillStyle='#fff';c.font='400 '+Math.round(Math.min(25,W*.024))+'px system-ui';wrapText(captionOverride===null?(s.narration||''):captionOverride,c,W*.07,H*.815,W*.86,Math.max(26,H*.04),2);
  c.fillStyle='#233b47';c.font='12px system-ui';c.fillText('NUCNA  /  ARCHITECTURAL VISUAL 02',W*.055,H*.965);
  if(s.transition==='fade'){const a=progress<.12?1-progress/.12:progress>.88?(progress-.88)/.12:0;if(a>0){c.fillStyle='rgba(0,0,0,'+Math.min(1,a)+')';c.fillRect(0,0,W,H);}}
 }
