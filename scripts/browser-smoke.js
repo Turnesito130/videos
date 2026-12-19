@@ -56,6 +56,7 @@ const server = http.createServer((req, res) => {
     await titleInput.fill('La señal revisada');
     assert.match(await page.locator('#scenes > .scene:nth-child(2n+1)').first().textContent(), /La señal revisada/);
 
+    await page.locator('#apiKey').fill('SECRET-API-KEY-TEST');
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: /Guardar proyecto/ }).click()
@@ -67,9 +68,10 @@ const server = http.createServer((req, res) => {
     assert.equal(project.scenes.length, 3);
     assert.equal(project.scenes[0].title, 'La señal revisada');
     assert.equal(Object.hasOwn(project, 'apiKey'), false, 'La API key no debe guardarse');
+    assert.equal(JSON.stringify(project).includes('SECRET-API-KEY-TEST'), false, 'El secreto no debe aparecer en el JSON');
 
     await page.locator('#projectFile').setInputFiles(downloadPath);
-    await page.waitForFunction(() => document.querySelectorAll('#scenes > .scene:nth-child(2n+1)').length === 3);
+    await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Proyecto abierto'));
     assert.match(await page.locator('#sceneEditor input').first().inputValue(), /La señal revisada/);
 
     await page.locator('#format').selectOption('portrait');
