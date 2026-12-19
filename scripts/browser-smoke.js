@@ -30,7 +30,7 @@ const server = http.createServer((req, res) => {
     await page.goto(`http://127.0.0.1:${address.port}/`, { waitUntil: 'networkidle' });
     assert.match(await page.title(), /Nucna Studio/);
     await page.getByRole('button', { name: /Cargar ejemplo/ }).click();
-    assert.equal(await page.locator('#scenes .scene').count(), 3, 'El ejemplo debe crear tres escenas');
+    assert.equal(await page.locator('#scenes > .scene:nth-child(2n+1)').count(), 3, 'El ejemplo debe crear tres escenas');
     assert.match(await page.locator('#sceneCounter').textContent(), /3/);
     assert.equal(await page.locator('#speakerVoices input').count(), 1, 'Debe detectar el personaje Alex');
     assert.equal(await page.locator('#play').isEnabled(), true);
@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => {
 
     const titleInput = page.locator('#sceneEditor input').first();
     await titleInput.fill('La señal revisada');
-    assert.match(await page.locator('#scenes .scene').first().textContent(), /La señal revisada/);
+    assert.match(await page.locator('#scenes > .scene:nth-child(2n+1)').first().textContent(), /La señal revisada/);
 
     const [download] = await Promise.all([
       page.waitForEvent('download'),
@@ -69,7 +69,7 @@ const server = http.createServer((req, res) => {
     assert.equal(Object.hasOwn(project, 'apiKey'), false, 'La API key no debe guardarse');
 
     await page.locator('#projectFile').setInputFiles(downloadPath);
-    await page.waitForFunction(() => document.querySelectorAll('#scenes .scene').length === 3);
+    await page.waitForFunction(() => document.querySelectorAll('#scenes > .scene:nth-child(2n+1)').length === 3);
     assert.match(await page.locator('#sceneEditor input').first().inputValue(), /La señal revisada/);
 
     await page.locator('#format').selectOption('portrait');
