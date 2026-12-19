@@ -1,42 +1,57 @@
 # Nucna Studio
 
-Nucna Studio es un editor experimental en el navegador para convertir un guion en una pieza audiovisual animada.
+Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con narración y exportación de vídeo.
 
-## Estado actual (v0.1)
+## Estado actual
 
-- Editor de guion y división automática en escenas.
-- Previsualización animada en canvas (16:9, 9:16 y 1:1).
-- Generación de narración con ElevenLabs mediante una API key que introduce el propio usuario.
-- Música ambiental sintética opcional.
-- Exportación WebM con voz y audio mezclados, compatible con YouTube.
+- Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
+- Previsualización animada en formatos 16:9, 9:16 y 1:1.
+- Generación de narración con ElevenLabs usando una API key que introduce el usuario.
+- Audio ambiental sintético sencillo (tonos, no una composición musical completa).
+- Exportación WebM con voz y ambiente mezclados. YouTube admite WebM.
 
 ## Cómo usarlo
 
-1. Abre `index.html` desde GitHub Pages o un navegador Chromium moderno.
-2. Pega un guion y separa escenas con una línea en blanco o usa `ESCENA 1 — Título`.
-3. Pulsa **Crear escenas**.
-4. Para generar voces IA, introduce tu API key de ElevenLabs y un Voice ID. Pulsa **Generar narración**.
-5. Elige formato y música y pulsa **Exportar vídeo**.
+1. Abre index.html en un navegador Chromium moderno o publica el repositorio con GitHub Pages.
+2. Pega el guion. Puedes separar escenas con encabezados como ESCENA 1 — Título; no hace falta dejar una línea en blanco entre encabezados.
+3. Pulsa Crear escenas.
+4. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
+5. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
+6. Elige el formato y pulsa Exportar vídeo.
 
-Sin API key puedes probar la voz del navegador, pero no se incorpora al archivo exportado.
+Sin una API key puedes probar la voz del navegador, pero esa voz de prueba no se incorpora al archivo exportado.
+
+## Voces: limitación importante
+
+La versión actual genera una sola voz de narrador para todo el guion. Los nombres de personajes se convierten en texto narrado; todavía no se asigna una voz distinta a cada personaje ni hay sincronización labial. Eso está previsto para una siguiente fase.
 
 ## Privacidad y costes
 
-- La clave API permanece en el campo del navegador durante la sesión: no se guarda en GitHub ni en el repositorio.
-- La clave se envía directamente desde el navegador a ElevenLabs para generar audio. No compartas tu clave.
-- La generación de voz consume los créditos o el plan de ElevenLabs del usuario. Comprueba los límites actuales antes de generar vídeos largos.
+- La clave API se introduce en el navegador y no se guarda en GitHub ni en el repositorio.
+- La clave se envía directamente desde el navegador a ElevenLabs para generar audio. No compartas tu clave ni la incluyas en archivos del proyecto.
+- Generar voz puede consumir créditos de ElevenLabs. No se garantiza que el uso sea gratuito; revisa los límites y precios de tu cuenta antes de confirmar.
 - El procesamiento del vídeo se realiza localmente en el navegador.
 
-## Limitaciones de esta primera versión
+## Limitaciones de esta versión
 
-- Exporta WebM, no MP4. YouTube admite WebM.
-- Las escenas usan gráficos animados generados por código; todavía no se generan ilustraciones originales por escena.
-- Una voz principal narra el guion. Voces distintas por personaje, imágenes generativas, sincronización labial y exportación MP4 quedan para siguientes versiones.
+- Exporta WebM, no MP4.
+- Las escenas usan fondos y gráficos animados generados por código; todavía no se crean ilustraciones cinematográficas originales.
+- El ambiente sonoro es un tono sintético básico, no música generada profesionalmente.
 - Los vídeos largos pueden requerir bastante memoria y tiempo del navegador.
+
+## Próximas fases
+
+1. Voces diferenciadas por personaje y control de pronunciación.
+2. Motor visual con imágenes generadas y continuidad de personajes.
+3. Música y efectos de sonido reales.
+4. Editor de línea de tiempo, subtítulos temporizados y transiciones.
+5. Exportación MP4 y optimización para vídeos largos.
+6. Backend opcional para proteger credenciales si se añaden integraciones de servidor.
 
 ## Publicar con GitHub Pages
 
-En **Settings → Pages**, elige **Deploy from a branch**, selecciona `main` y la carpeta `/ (root)`, y guarda.
+En Settings → Pages, elige Deploy from a branch, selecciona main y la carpeta / (root), y guarda.
 
 ---
-Nucna Studio · experimental v0.1
+
+Nucna Studio · prototipo experimental
