@@ -36,6 +36,22 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#play').isEnabled(), true);
     assert.equal(await page.locator('#export').isEnabled(), false, 'No debe exportar sin narración generada');
 
+    await page.evaluate(() => {
+      audioClips = scenes.map(scene => scene.segments.map(() => new ArrayBuffer(8)));
+      syncExportButton();
+    });
+    assert.equal(await page.locator('#export').isEnabled(), true, 'Debe habilitar exportación con todos los fragmentos de voz');
+    await page.locator('#sceneEditor textarea').first().fill('Diálogo modificado para la prueba');
+    assert.equal(await page.locator('#export').isEnabled(), false, 'Editar un diálogo debe invalidar el audio anterior');
+
+    await page.evaluate(() => {
+      audioClips = scenes.map(scene => scene.segments.map(() => new ArrayBuffer(8)));
+      syncExportButton();
+    });
+    await page.locator('#speakerVoices input').first().fill('voice-id-de-prueba');
+    await page.locator('#speakerVoices input').first().press('Tab');
+    assert.equal(await page.locator('#export').isEnabled(), false, 'Cambiar la voz de un personaje debe invalidar el audio anterior');
+
     const titleInput = page.locator('#sceneEditor input').first();
     await titleInput.fill('La señal revisada');
     assert.match(await page.locator('#scenes .scene').first().textContent(), /La señal revisada/);
