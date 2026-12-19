@@ -2,17 +2,19 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual
+## Estado actual · versión 0.8
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.
 - Imágenes por escena: puedes cargar imágenes locales o buscar imágenes en Wikimedia Commons sin API key. La atribución y la licencia se guardan en el proyecto y se muestran en el vídeo; revisa siempre los términos de cada archivo antes de publicarlo.
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
-- Guardar y abrir proyectos `.json`, conservando el guion, las imágenes por escena, las voces asignadas y los ajustes. La clave API nunca se guarda.
+- Guardar y abrir proyectos `.json`, conservando escenas editadas, diálogos, orden, imágenes, efectos, música, voces asignadas y ajustes. También puede abrir proyectos antiguos de formato 1. La clave API nunca se guarda.
 - Generación de narración con ElevenLabs usando una API key que introduce el usuario.
 - Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna su Voice ID de ElevenLabs.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
+- Validación de guion y bloqueo de generación de voces duplicada; los cambios de diálogo o Voice ID invalidan el audio anterior para evitar exportar voces desactualizadas.
+- Exportación con limpieza de recursos, gestión de errores y botón de detención funcional.
 - Audio ambiental sintético sencillo (tonos, no una composición musical completa).
 - Previsualización con voces y efectos generados, y exportación WebM con narración, música y efectos mezclados.
 - Conversión local de WebM a MP4 con FFmpeg WebAssembly, sin subir el vídeo a un servidor. El motor de conversión se descarga cuando se pulsa el botón (aprox. 31 MB) y puede tardar varios minutos.
@@ -55,6 +57,10 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 2. Línea de tiempo visual multipista y edición fina de audio.
 3. Optimización de la conversión MP4 y procesamiento de vídeos largos.
 4. Backend seguro para proteger claves y conectar servicios de generación.
+
+## Comprobaciones automáticas
+
+El repositorio incluye `scripts/check.js` y GitHub Actions ejecuta comprobaciones de sintaxis JavaScript, IDs HTML, parser de escenas y funciones principales en cada cambio de `main`. Estas pruebas no sustituyen una prueba de exportación real en navegador.
 
 ## Publicar con GitHub Pages
 
