@@ -76,6 +76,31 @@ const server = http.createServer((req, res) => {
 
     await page.locator('#format').selectOption('portrait');
     assert.equal(await page.locator('#format').inputValue(), 'portrait');
+
+    await page.evaluate(() => {
+      scenes = [scenes[0]];
+      const sampleRate = 44100, samples = sampleRate;
+      const wav = new ArrayBuffer(44 + samples * 2), view = new DataView(wav);
+      const write = (offset, value) => [...value].forEach((ch, i) => view.setUint8(offset + i, ch.charCodeAt(0)));
+      write(0, 'RIFF'); view.setUint32(4, 36 + samples * 2, true); write(8, 'WAVE');
+      write(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true); write(36, 'data'); view.setUint32(40, samples * 2, true);
+      for (let i = 0; i < samples; i++) view.setInt16(44 + i * 2, Math.sin(2 * Math.PI * 440 * i / sampleRate) * 4500, true);
+      audioClips = [[wav]];
+      syncExportButton();
+    });
+    const [videoDownload] = await Promise.all([
+      page.waitForEvent('download', { timeout: 30000 }),
+      page.getByRole('button', { name: /Exportar WebM/ }).click()
+    ]);
+    const videoPath = await videoDownload.path();
+    assert.ok(videoPath, 'La exportación debe crear un archivo descargable');
+    assert.match(videoDownload.suggestedFilename(), /\\.webm$/i);
+    assert.ok(fs.statSync(videoPath).size > 1000, 'El WebM exportado no debe estar vacío');
+    assert.equal(await page.locator('#mp4').isEnabled(), true, 'Tras exportar WebM debe habilitarse la conversión MP4');
+
     assert.deepEqual(pageErrors, [], 'No debe haber errores JavaScript en la consola de página');
 
     console.log('Nucna Studio: prueba real de navegador correcta.');
