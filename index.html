@@ -58,7 +58,7 @@ function parseScript(raw){
   return {title,body,narration,segments,raw:block};
  });
 }
-function drawScene(s,index=0,t=0){
+function drawScene(s,index=0,t=0,captionOverride=null){
  const W=canvas.width,H=canvas.height,p=palettes[index%palettes.length],g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,p[0]);g.addColorStop(.55,p[1]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  if(s.imageBitmap){const im=s.imageBitmap,scale=Math.max(W/im.width,H/im.height),iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);const shade=ctx.createLinearGradient(0,0,0,H);shade.addColorStop(0,'#05081699');shade.addColorStop(.52,'#05081655');shade.addColorStop(1,'#050816dd');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);}
  const drift=t*.00025;ctx.save();ctx.globalAlpha=.18;
@@ -67,7 +67,7 @@ function drawScene(s,index=0,t=0){
  ctx.fillStyle='#ffffff18';ctx.fillRect(0,H*.68,W,H*.32);
  ctx.fillStyle='#ffffff';ctx.font='700 20px system-ui';ctx.letterSpacing='5px';ctx.fillText('NUCNA STUDIO  /  '+String(index+1).padStart(2,'0'),72,82);
  ctx.font='800 '+Math.max(34,Math.min(68,900/(s.title.length||1)))+'px system-ui';ctx.letterSpacing='0px';wrapText(s.title,ctx,72,H*.39,W-144,86);
- ctx.fillStyle='#e7eaf6';ctx.font='400 27px system-ui';let caption=s.narration;wrapText(caption,ctx,76,H*.63,W-152,40,3);
+ ctx.fillStyle='#e7eaf6';ctx.font='400 27px system-ui';let caption=captionOverride===null?s.narration:captionOverride;wrapText(caption,ctx,76,H*.63,W-152,40,3);
  ctx.fillStyle='#ffffff88';ctx.font='15px system-ui';ctx.fillText('UNA HISTORIA EN MOVIMIENTO',72,H-42);
 }
 function wrapText(text,c,x,y,max,lineH,maxLines=2){let words=text.split(/\s+/),line='',n=0;for(let w of words){let test=line?line+' '+w:w;if(c.measureText(test).width>max&&line){c.fillText(line,x,y+n*lineH);line=w;n++;if(n>=maxLines-1)break;}else line=test;}if(line){if(n===maxLines-1&&words.length>0&&c.measureText(line).width>max)line=line.slice(0,Math.max(0,line.length-3))+'…';c.fillText(line,x,y+n*lineH);}}
@@ -96,8 +96,8 @@ async function exportMovie(){
  try{
   let cursor=ac.currentTime+.35;
   for(let i=0;i<scenes.length&&!stopFlag;i++){
-   const parts=decoded[i],start=cursor;let offset=0;for(const buf of parts){const src=ac.createBufferSource(),voiceGain=ac.createGain();src.buffer=buf;voiceGain.gain.value=1;src.connect(voiceGain);voiceGain.connect(master);src.start(start+offset);offset+=buf.duration+.22;}const dur=Math.max(2,offset+.85);let frameStart=performance.now(),frameDur=dur*1000;
-   while(performance.now()-frameStart<frameDur&&!stopFlag){let elapsed=performance.now()-frameStart;drawScene(scenes[i],i,elapsed);await wait(33);}
+   const parts=decoded[i],start=cursor;let offset=0;const segmentOffsets=[];for(let partIndex=0;partIndex<parts.length;partIndex++){const buf=parts[partIndex];segmentOffsets.push(offset);const src=ac.createBufferSource(),voiceGain=ac.createGain();src.buffer=buf;voiceGain.gain.value=1;src.connect(voiceGain);voiceGain.connect(master);src.start(start+offset);offset+=buf.duration+.22;}const dur=Math.max(2,offset+.85);let frameStart=performance.now(),frameDur=dur*1000;
+   while(performance.now()-frameStart<frameDur&&!stopFlag){let elapsed=performance.now()-frameStart;const seconds=elapsed/1000;let active=0;for(let j=0;j<segmentOffsets.length;j++){if(seconds>=segmentOffsets[j])active=j;}const seg=scenes[i].segments[active];const caption=seg?(seg.speaker==='Narrador'?seg.text:seg.speaker+' — '+seg.text):'';drawScene(scenes[i],i,elapsed,caption);await wait(33);}
    cursor=start+dur;
   }
   if(mediaRecorder.state==='recording')mediaRecorder.stop();await done;if(stopFlag){setStatus('Exportación detenida. No se ha descargado ningún vídeo.');return;}const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nucna-studio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('¡Vídeo exportado! Descarga completada.','good');
