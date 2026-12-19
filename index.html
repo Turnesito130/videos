@@ -91,26 +91,69 @@ function wait(ms){return new Promise(r=>setTimeout(r,ms));}
 function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(file);});}
 $('musicFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>35*1024*1024){setStatus('La pista supera 35 MB.','bad');return;}try{musicDataURL=await fileToDataURL(file);musicFileName=file.name;$('musicFileLabel').textContent='Pista cargada: '+file.name;setStatus('Música propia preparada para la exportación.','good');}catch(err){setStatus('No se pudo leer el audio.','bad');}});
 async function exportMovie(){
- if(!scenes.length)return;if(audioClips.length!==scenes.length||audioClips.some((a,i)=>!Array.isArray(a)||a.length!==scenes[i].segments.length)){setStatus('Genera la narración completa antes de exportar.','bad');return;}
- const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx){setStatus('Tu navegador no admite la exportación de audio.','bad');return;}if(!window.MediaRecorder||!canvas.captureStream){setStatus('Este navegador no permite grabar vídeo con audio. Prueba Chrome o Edge actualizado.','bad');return;}
- const ac=new AudioCtx();await ac.resume();const dest=ac.createMediaStreamDestination(),master=ac.createGain();master.gain.value=.95;master.connect(dest);
- const music=$('music').value;let musicSource=null;if(musicDataURL){const mb=await fetch(musicDataURL).then(r=>r.arrayBuffer()),musicBuf=await ac.decodeAudioData(mb);musicSource=ac.createBufferSource();musicSource.buffer=musicBuf;musicSource.loop=true;const mg=ac.createGain();mg.gain.value=.18;musicSource.connect(mg);mg.connect(master);musicSource.start(ac.currentTime+.35);}else if(music!=='none'){const osc=ac.createOscillator(),gain=ac.createGain(),filter=ac.createBiquadFilter();osc.type='sine';osc.frequency.value=music==='mystery'?82:110;filter.type='lowpass';filter.frequency.value=music==='mystery'?180:260;gain.gain.value=.035;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();}
- const decoded=[];for(let i=0;i<audioClips.length;i++){setStatus('Preparando audio de escena '+(i+1)+'/'+audioClips.length+'…');const parts=[];for(const clip of audioClips[i])parts.push(await ac.decodeAudioData(clip.slice(0)));let sfx=null;if(scenes[i].sfxDataURL){sfx=await ac.decodeAudioData(await fetch(scenes[i].sfxDataURL).then(r=>r.arrayBuffer()));}decoded.push({parts,sfx});}
- const dims=$('format').value;canvas.width=dims==='portrait'?720:dims==='square'?900:1280;canvas.height=dims==='portrait'?1280:dims==='square'?900:720;
- const stream=canvas.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
- const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){setStatus('Este navegador no permite grabar WebM. Prueba Chrome.','bad');stream.getTracks().forEach(t=>t.stop());await ac.close();return;}
- const chunks=[];mediaRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};const done=new Promise(resolve=>mediaRecorder.onstop=()=>resolve());mediaRecorder.start(250);stopFlag=false;$('export').disabled=true;$('stop').disabled=false;
+ if(!scenes.length)return;
+ if(audioClips.length!==scenes.length||audioClips.some((a,i)=>!Array.isArray(a)||a.length!==scenes[i].segments.length)){setStatus('Genera la narración completa antes de exportar.','bad');return;}
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx){setStatus('Tu navegador no admite la exportación de audio.','bad');return;}
+ if(!window.MediaRecorder||!canvas.captureStream){setStatus('Este navegador no permite grabar vídeo con audio. Prueba Chrome o Edge actualizado.','bad');return;}
+ let ac=null,stream=null,done=null,chunks=[],recorder=null;
+ stopFlag=false;$('export').disabled=true;$('stop').disabled=false;$('mp4').disabled=true;
  try{
+  ac=new AudioCtx();await ac.resume();
+  const dest=ac.createMediaStreamDestination(),master=ac.createGain();master.gain.value=.95;master.connect(dest);
+  const decoded=[];
+  for(let i=0;i<audioClips.length;i++){
+   setStatus('Preparando audio de escena '+(i+1)+'/'+audioClips.length+'…');
+   const parts=[];for(const clip of audioClips[i])parts.push(await ac.decodeAudioData(clip.slice(0)));
+   let sfx=null;if(scenes[i].sfxDataURL)sfx=await ac.decodeAudioData(await fetch(scenes[i].sfxDataURL).then(r=>{if(!r.ok)throw Error('No se pudo leer el efecto de sonido de '+scenes[i].title);return r.arrayBuffer();}));
+   decoded.push({parts,sfx});
+  }
+  if(musicDataURL){
+   const mb=await fetch(musicDataURL).then(r=>{if(!r.ok)throw Error('No se pudo leer la música de fondo.');return r.arrayBuffer();});
+   const musicBuf=await ac.decodeAudioData(mb),musicSource=ac.createBufferSource(),mg=ac.createGain();
+   musicSource.buffer=musicBuf;musicSource.loop=true;mg.gain.value=.18;musicSource.connect(mg);mg.connect(master);musicSource.start(ac.currentTime+.35);
+  }else if($('music').value!=='none'){
+   const osc=ac.createOscillator(),gain=ac.createGain(),filter=ac.createBiquadFilter();osc.type='sine';osc.frequency.value=$('music').value==='mystery'?82:110;filter.type='lowpass';filter.frequency.value=$('music').value==='mystery'?180:260;gain.gain.value=.035;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(ac.currentTime+.35);
+  }
+  const dims=$('format').value;canvas.width=dims==='portrait'?720:dims==='square'?900:1280;canvas.height=dims==='portrait'?1280:dims==='square'?900:720;
+  stream=canvas.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+  if(!mime)throw Error('Este navegador no permite grabar WebM. Prueba Chrome o Edge actualizado.');
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});mediaRecorder=recorder;
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  done=new Promise(resolve=>{recorder.onstop=resolve;recorder.onerror=e=>setStatus('Error del grabador: '+(e.error?.message||'desconocido'),'bad');});
+  recorder.start(250);
   let cursor=ac.currentTime+.35;
   for(let i=0;i<scenes.length&&!stopFlag;i++){
    $('progress').style.width=(i/scenes.length*100)+'%';
-   const parts=decoded[i].parts,start=cursor;let offset=0;const segmentOffsets=[];for(let partIndex=0;partIndex<parts.length;partIndex++){const buf=parts[partIndex];segmentOffsets.push(offset);const src=ac.createBufferSource(),voiceGain=ac.createGain();src.buffer=buf;voiceGain.gain.value=1;src.connect(voiceGain);voiceGain.connect(master);src.start(start+offset);offset+=buf.duration+.22;}const speechDur=offset,dur=Math.max(2,offset+(scenes[i].hold??1.2));if(decoded[i].sfx){const fx=ac.createBufferSource(),fg=ac.createGain();fx.buffer=decoded[i].sfx;fg.gain.value=.75;fx.connect(fg);fg.connect(master);fx.start(start);}let frameStart=performance.now(),frameDur=dur*1000;
-   while(performance.now()-frameStart<frameDur&&!stopFlag){let elapsed=performance.now()-frameStart;const seconds=elapsed/1000;let active=0;for(let j=0;j<segmentOffsets.length;j++){if(seconds>=segmentOffsets[j])active=j;}const seg=scenes[i].segments[active];const caption=seg?(seg.speaker==='Narrador'?seg.text:seg.speaker+' — '+seg.text):'';drawScene(scenes[i],i,elapsed,caption,Math.min(1,seconds/dur));await wait(33);}
-   cursor=start+dur;$('progress').style.width=((i+1)/scenes.length*100)+'%';
+   const parts=decoded[i].parts,startAt=cursor;let offset=0;const segmentOffsets=[];
+   for(const buf of parts){segmentOffsets.push(offset);const src=ac.createBufferSource(),voiceGain=ac.createGain();src.buffer=buf;voiceGain.gain.value=1;src.connect(voiceGain);voiceGain.connect(master);src.start(startAt+offset);offset+=buf.duration+.22;}
+   const dur=Math.max(2,offset+(scenes[i].hold??1.2));
+   if(decoded[i].sfx){const fx=ac.createBufferSource(),fg=ac.createGain();fx.buffer=decoded[i].sfx;fg.gain.value=.75;fx.connect(fg);fg.connect(master);fx.start(startAt);}
+   const frameStart=performance.now();
+   while(performance.now()-frameStart<dur*1000&&!stopFlag){
+    const elapsed=performance.now()-frameStart,seconds=elapsed/1000;let active=0;
+    for(let j=0;j<segmentOffsets.length;j++)if(seconds>=segmentOffsets[j])active=j;
+    const seg=scenes[i].segments[active],caption=seg?(seg.speaker==='Narrador'?seg.text:seg.speaker+' — '+seg.text):'';
+    drawScene(scenes[i],i,elapsed,caption,Math.min(1,seconds/dur));await wait(33);
+   }
+   cursor=startAt+dur;$('progress').style.width=((i+1)/scenes.length*100)+'%';
   }
-  if(mediaRecorder.state==='recording')mediaRecorder.stop();await done;if(stopFlag){setStatus('Exportación detenida. No se ha descargado ningún vídeo.');return;}const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nucna-studio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);lastExportBlob=blob;$('mp4').disabled=false;setStatus('¡Vídeo WebM exportado! También puedes convertirlo a MP4.','good');
- }catch(e){if(mediaRecorder.state!=='inactive')mediaRecorder.stop();await done;setStatus('Error al exportar: '+e.message,'bad');}
- finally{stream.getTracks().forEach(t=>t.stop());await ac.close();$('export').disabled=false;$('stop').disabled=true;if(!stopFlag)$('progress').style.width='100%';}
+  if(recorder.state==='recording')recorder.stop();
+  await done;
+  if(stopFlag){setStatus('Exportación detenida. No se ha descargado ningún vídeo.');return;}
+  const blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='nucna-studio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  lastExportBlob=blob;$('mp4').disabled=false;setStatus('¡Vídeo WebM exportado! También puedes convertirlo a MP4.','good');
+ }catch(e){
+  if(recorder&&recorder.state==='recording'){recorder.stop();if(done)await done;}
+  setStatus('Error al exportar: '+e.message,'bad');
+ }finally{
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  if(ac&&ac.state!=='closed')await ac.close();
+  mediaRecorder=null;$('export').disabled=false;$('stop').disabled=true;
+  if(!stopFlag)$('progress').style.width='100%';
+ }
 }
 function loadScriptOnce(src){return new Promise((resolve,reject)=>{const existing=[...document.scripts].find(s=>s.src===src);if(existing){if(existing.dataset.loaded==='yes')return resolve();existing.addEventListener('load',resolve,{once:true});existing.addEventListener('error',reject,{once:true});return;}const script=document.createElement('script');script.src=src;script.onload=()=>{script.dataset.loaded='yes';resolve();};script.onerror=()=>reject(Error('No se pudo cargar el conversor desde jsDelivr.'));document.head.append(script);});}
 async function blobURLFrom(url,type){const response=await fetch(url);if(!response.ok)throw Error('No se pudo descargar el motor FFmpeg ('+response.status+').');return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type}));}
