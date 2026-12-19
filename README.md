@@ -60,7 +60,7 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 ## Comprobaciones automáticas
 
-El repositorio incluye `scripts/check.js` y GitHub Actions ejecuta comprobaciones de sintaxis JavaScript, IDs HTML, parser de escenas y funciones principales en cada cambio de `main`. Estas pruebas no sustituyen una prueba de exportación real en navegador.
+El repositorio incluye `scripts/check.js` y GitHub Actions ejecuta comprobaciones de sintaxis JavaScript, IDs HTML, parser de escenas y funciones principales en cada cambio de `main`. Estas pruebas se ejecutan en cada push a `main` y en cada pull request. Comprueban el código y el parser, pero no sustituyen una prueba de exportación real en navegador.
 
 ## Publicar con GitHub Pages
 
