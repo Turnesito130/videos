@@ -78,7 +78,7 @@ function wait(ms){return new Promise(r=>setTimeout(r,ms));}
 async function exportMovie(){
  if(!scenes.length)return;if(!audioClips.length){setStatus('Genera primero la narración para incluir las voces en el vídeo.','bad');return;}
  const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx){setStatus('Tu navegador no admite la exportación de audio.','bad');return;}
- const ac=new AudioCtx(),dest=ac.createMediaStreamDestination(),master=ac.createGain();master.gain.value=.95;master.connect(dest);
+ const ac=new AudioCtx();await ac.resume();const dest=ac.createMediaStreamDestination(),master=ac.createGain();master.gain.value=.95;master.connect(dest);
  const music=$('music').value;if(music!=='none'){const osc=ac.createOscillator(),gain=ac.createGain(),filter=ac.createBiquadFilter();osc.type='sine';osc.frequency.value=music==='mystery'?82:110;filter.type='lowpass';filter.frequency.value=music==='mystery'?180:260;gain.gain.value=.035;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();}
  const decoded=[];for(let i=0;i<audioClips.length;i++){setStatus('Preparando audio '+(i+1)+'/'+audioClips.length+'…');decoded.push(await ac.decodeAudioData(audioClips[i].slice(0)));}
  const dims=$('format').value;canvas.width=dims==='portrait'?720:dims==='square'?900:1280;canvas.height=dims==='portrait'?1280:dims==='square'?900:720;
