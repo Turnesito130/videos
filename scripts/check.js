@@ -37,6 +37,7 @@ assert.ok(js.includes("visualStyle:s.visualStyle||'auto'"), 'Debe persistir el e
 const styleSource = js.slice(js.indexOf('function resolveVisualStyle'), js.indexOf('function drawScene'));
 const resolveStyle = new Function(styleSource + '; return resolveVisualStyle;')();
 assert.equal(resolveStyle({title:'La señal',narration:'Una luz aparece en el cielo'}), 'cartoon');
+assert.equal(resolveStyle({title:'Edificio',narration:'Construcción de una casa',visualStyle:'cartoon'}), 'cartoon', 'El estilo cartoon manual debe prevalecer sobre la detección automática');
 assert.equal(resolveStyle({title:'El edificio',narration:'Comienza la construcción de una vivienda'}), 'architecture');
 assert.ok(js.includes('stopFlag=true'), 'Debe permitir detener reproducción/exportación');
 assert.ok(js.includes('nucna-output.mp4'), 'Debe conservar el flujo de conversión MP4');
