@@ -6,7 +6,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.
-- Imágenes propias por escena: puedes cargar una imagen local (máximo 15 MB) y se usa como fondo con movimiento de cámara en la vista previa y en el vídeo exportado.
+- Imágenes por escena: puedes cargar imágenes locales o buscar imágenes en Wikimedia Commons sin API key. La atribución y la licencia se guardan en el proyecto y se muestran en el vídeo; revisa siempre los términos de cada archivo antes de publicarlo.
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
 - Guardar y abrir proyectos `.json`, conservando el guion, las imágenes por escena, las voces asignadas y los ajustes. La clave API nunca se guarda.
@@ -21,7 +21,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 1. Abre index.html en un navegador Chromium moderno o publica el repositorio con GitHub Pages.
 2. Pega el guion. Puedes separar escenas con encabezados como ESCENA 1 — Título; no hace falta dejar una línea en blanco entre encabezados.
 3. Pulsa Crear escenas.
-4. En cada escena, añade opcionalmente una imagen desde tu dispositivo. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
+4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
 5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje. Puedes subir música de fondo y efectos de sonido por escena.
 6. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
 7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
@@ -50,7 +50,7 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 ## Próximas fases
 
-1. Generación de imágenes por IA con continuidad visual de personajes.
+1. Generación de imágenes originales por IA con continuidad visual de personajes.
 2. Línea de tiempo visual multipista y edición fina de audio.
 3. Exportación MP4 y optimización para vídeos largos.
 4. Backend seguro para proteger claves y conectar servicios de generación.
