@@ -2,9 +2,11 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual · versión 1.0
+## Estado actual · versión 1.1
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
+- Nombre de proyecto persistente en archivos JSON y nombres de exportación WebM/MP4 personalizados.
+- Estimación de duración basada en el número de palabras de los diálogos y las pausas de cada escena.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.\n- Dos motores visuales por escena: minimalista cinematográfico (negro, geometría, líneas en perspectiva y luz central) y explicativo arquitectónico 2.5D (volúmenes isométricos, edificios, vegetación, vehículos, cámara animada y anotaciones de medidas).\n- Selector de estilo automático o manual en cada escena. El modo automático identifica vocabulario de arquitectura, construcción, ingeniería, edificios e infraestructuras; en los demás casos usa el estilo minimalista. La selección se conserva al guardar y abrir proyectos.
 - Imágenes por escena: puedes cargar imágenes locales o buscar imágenes en Wikimedia Commons sin API key. La atribución y la licencia se guardan en el proyecto y se muestran en el vídeo; revisa siempre los términos de cada archivo antes de publicarlo.
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
@@ -47,6 +49,7 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 - La conversión a MP4 se ejecuta en el navegador y puede ser lenta o quedarse sin memoria con vídeos largos o equipos modestos. Mantén la pestaña abierta.
 - El motor arquitectónico actual es una representación vectorial isométrica 2.5D generada en Canvas: no es un modelador 3D completo ni genera edificios personalizados a partir de cualquier guion. Para escenas arquitectónicas específicas se necesitarán modelos 3D reales o recursos visuales seleccionados.\n- Puedes añadir imágenes propias a cada escena, pero todavía no se generan ilustraciones automáticamente con IA ni se mantiene automáticamente la identidad visual de los personajes.
+- El estudio todavía no genera clips de vídeo directamente con modelos de vídeo IA. El motor actual anima escenas en Canvas y monta esas escenas con las imágenes, voces, música y efectos que aportes o generes por separado. La conexión con proveedores de vídeo IA requiere una integración de servidor segura y está pendiente.
 - Si no subes música propia, el ambiente sonoro es un tono sintético básico, no música generada profesionalmente.
 - Los vídeos largos pueden requerir bastante memoria y tiempo del navegador.
 - El archivo de proyecto puede ocupar bastante espacio si incluye muchas imágenes; las imágenes se comprimen al guardarlo. La clave API y el audio generado no se incluyen, por seguridad y para evitar archivos enormes.
