@@ -14,7 +14,8 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna su Voice ID de ElevenLabs.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
 - Audio ambiental sintético sencillo (tonos, no una composición musical completa).
-- Previsualización con voces y efectos generados, y exportación WebM con narración, música y efectos mezclados. YouTube admite WebM.
+- Previsualización con voces y efectos generados, y exportación WebM con narración, música y efectos mezclados.
+- Conversión local de WebM a MP4 con FFmpeg WebAssembly, sin subir el vídeo a un servidor. El motor de conversión se descarga cuando se pulsa el botón (aprox. 31 MB) y puede tardar varios minutos.
 
 ## Cómo usarlo
 
@@ -25,7 +26,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje. Puedes subir música de fondo y efectos de sonido por escena.
 6. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
 7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
-8. Elige el formato y pulsa Exportar vídeo.
+8. Elige el formato y pulsa Exportar WebM. Si quieres MP4, pulsa Convertir a MP4 después de exportar.
 
 Sin una API key puedes probar la voz del navegador, pero esa voz de prueba no se incorpora al archivo exportado.
 
@@ -42,7 +43,7 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 ## Limitaciones de esta versión
 
-- Exporta WebM, no MP4.
+- La conversión a MP4 se ejecuta en el navegador y puede ser lenta o quedarse sin memoria con vídeos largos o equipos modestos. Mantén la pestaña abierta.
 - Puedes añadir imágenes propias a cada escena, pero todavía no se generan ilustraciones automáticamente con IA ni se mantiene automáticamente la identidad visual de los personajes.
 - Si no subes música propia, el ambiente sonoro es un tono sintético básico, no música generada profesionalmente.
 - Los vídeos largos pueden requerir bastante memoria y tiempo del navegador.
@@ -52,7 +53,7 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 1. Generación de imágenes originales por IA con continuidad visual de personajes.
 2. Línea de tiempo visual multipista y edición fina de audio.
-3. Exportación MP4 y optimización para vídeos largos.
+3. Optimización de la conversión MP4 y procesamiento de vídeos largos.
 4. Backend seguro para proteger claves y conectar servicios de generación.
 
 ## Publicar con GitHub Pages
