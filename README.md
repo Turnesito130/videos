@@ -62,9 +62,9 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 GitHub Actions ejecuta:
 - `scripts/check.js`: sintaxis JavaScript, IDs HTML, referencias a elementos, parser de escenas y controles principales.
-- `scripts/browser-smoke.js`: prueba Chromium real de carga, creación de escenas, detección de personajes, edición, guardado y reapertura de proyectos, privacidad de la API key y selector de formato.
+- `scripts/browser-smoke.js`: prueba Chromium real de carga, creación de escenas, detección de personajes, edición, invalidación de voces antiguas, guardado y reapertura de proyectos, privacidad de la API key, selector de formato y exportación WebM con audio sintético de prueba.
 
-Las pruebas de navegador no consumen créditos de ElevenLabs ni prueban una exportación completa WebM/MP4. Esa validación requiere una sesión de navegador real con voces y archivos de audio de prueba.
+La prueba WebM no consume créditos de ElevenLabs. La conversión MP4 con FFmpeg WebAssembly y la generación de voz real de ElevenLabs siguen necesitando una prueba manual en navegador con conexión y una cuenta/API key válida.
 
 ## Publicar con GitHub Pages
 
