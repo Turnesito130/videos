@@ -2,7 +2,7 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual · versión 0.8
+## Estado actual · versión 0.9
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.
@@ -14,7 +14,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna un Voice ID de ElevenLabs.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
 - Validación de guion y bloqueo de generación de voces duplicada; los cambios de diálogo o Voice ID invalidan el audio anterior para evitar exportar voces desactualizadas.
-- Exportación con limpieza de recursos, gestión de errores y botón de detención funcional.
+- Exportación con limpieza de recursos, gestión de errores y botón de detención funcional. El botón de exportar solo se activa cuando todas las voces corresponden al guion y se desactiva al editar diálogos o cambiar Voice IDs.
 - Audio ambiental sintético sencillo (tonos, no una composición musical completa).
 - Previsualización con voces y efectos generados, y exportación WebM con narración, música y efectos mezclados.
 - Conversión local de WebM a MP4 con FFmpeg WebAssembly, sin subir el vídeo a un servidor. El motor de conversión se descarga cuando se pulsa el botón (aprox. 31 MB) y puede tardar varios minutos.
