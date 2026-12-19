@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>Nucna Studio — Crea vídeos con IA</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111622;--panel2:#171e2c;--line:#283246;--muted:#8d9ab0;--text:#f4f6fb;--accent:#a78bfa;--cyan:#67e8f9;--green:#76e0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#29234b 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:10px 14px;font-weight:650}button:hover{border-color:#8470d6;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.primary{background:linear-gradient(110deg,#8b5cf6,#5b8df6);border:0;color:white}.subtle{background:transparent}.wrap{max-width:1450px;margin:auto;padding:26px 28px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#4fd1e8);display:grid;place-items:center;color:#0a0c14;font-size:21px;font-weight:900}.brand h1{font-size:17px;margin:0;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:#b9c3d5;font-size:12px}.hero{margin:10px 0 25px}.hero h2{font-size:clamp(25px,4vw,38px);letter-spacing:-1.3px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(420px,1.1fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#131a28,#101520);border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 16px 50px #0002}.panel h3{margin:0 0 13px;font-size:15px}.field{margin:0 0 15px}.field label{display:flex;justify-content:space-between;color:#c5cee0;font-size:12px;font-weight:700;margin-bottom:7px}.field label span{color:var(--muted);font-weight:500}textarea,input,select{width:100%;background:#090e18;border:1px solid #2a354a;border-radius:11px;color:var(--text);padding:12px;outline:none}textarea:focus,input:focus,select:focus{border-color:#9580ef;box-shadow:0 0 0 3px #8b5cf622}textarea{min-height:250px;resize:vertical;line-height:1.6}input[type=password]{letter-spacing:1px}.hint{font-size:11px;color:var(--muted);margin-top:6px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.preview{background:#070a11;border:1px solid #30394d;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:16/9;display:grid;place-items:center}.preview canvas{width:100%;height:100%;display:block}.empty{position:absolute;text-align:center;color:#8e9bb1;padding:20px;pointer-events:none}.empty strong{display:block;color:#e5e9f4;font-size:15px;margin-bottom:4px}.previewbar{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:var(--muted);font-size:12px}.progress{height:5px;border-radius:9px;background:#252e40;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#67e8f9);transition:width .2s}.scenes{display:grid;gap:8px;margin-top:14px;max-height:300px;overflow:auto}.scene{border:1px solid #293449;background:#0d131e;border-radius:11px;padding:10px 12px;display:flex;gap:12px;align-items:center;cursor:pointer}.scene.active{border-color:#9c85f5;background:#1a1b31}.num{width:28px;height:28px;display:grid;place-items:center;background:#26213e;border-radius:8px;color:#c7b9ff;font-weight:800}.scene b{font-size:12px;display:block}.scene small{color:var(--muted);font-size:11px}.notice{border:1px solid #39425a;background:#151d2b;padding:11px 12px;border-radius:11px;color:#b7c3d8;font-size:11px;margin-top:13px}.notice strong{color:#f1d59a}.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:10px}.status.good{color:var(--green)}.status.bad{color:#ff9b9b}.sectionline{height:1px;background:var(--line);margin:18px 0}.footer{text-align:center;color:#69758a;font-size:11px;margin-top:24px}@media(max-width:900px){.layout{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}.top{margin-bottom:20px}}@media(max-width:460px){.row{display:block}.row>*{margin-bottom:8px}.pill{display:none}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">N</div><div><h1>NUCNA STUDIO</h1><small>Tu idea. Tu guion. Tu película.</small></div></div><div class="pill">STUDIO PREVIEW · 0.1</div></header>
+<section class="hero"><h2>Convierte un guion en un vídeo.</h2><p>Pega tu historia, prepara las escenas y genera la voz en off. Después, exporta tu vídeo.</p></section>
+<div class="layout">
+<section class="panel">
+<h3>01 / Tu guion</h3>
+<div class="field"><label>GUION <span>Una escena por bloque</span></label><textarea id="script" placeholder="ESCENA 1 — El descubrimiento\nNarrador: En una ciudad olvidada, algo estaba a punto de cambiar...\n\nESCENA 2 — La señal\nNarrador: Una luz apareció en el cielo.\nPersonaje: ¿Has visto eso?"></textarea><div class="hint">Puedes escribir «ESCENA 1 — Título» para separar escenas. Si no, el estudio las dividirá automáticamente.</div></div>
+<div class="actions"><button class="primary" id="parse">✦ Crear escenas</button><button id="sample" class="subtle">Cargar ejemplo</button></div>
+<div class="sectionline"></div>
+<h3>02 / Voces y audio</h3>
+<div class="field"><label>CLAVE API DE ELEVENLABS <span>Opcional · no se publica</span></label><input id="apiKey" type="password" placeholder="Pega tu API key de ElevenLabs"><div class="hint">Se utiliza desde tu navegador y solo durante esta sesión. No la pegues en GitHub. El uso depende de los créditos y límites de tu cuenta.</div></div>
+<div class="row"><div class="field"><label>VOICE ID</label><input id="voiceId" value="21m00Tcm4TlvDq8ikWAM" placeholder="ID de voz"></div><div class="field"><label>FORMATO</label><select id="format"><option value="landscape">YouTube · 16:9</option><option value="portrait">Vertical · 9:16</option><option value="square">Cuadrado · 1:1</option></select></div></div>
+<div class="field"><label>MÚSICA DE FONDO</label><select id="music"><option value="cinematic">Cinemática suave</option><option value="mystery">Misterio</option><option value="none">Sin música</option></select></div>
+<div class="actions"><button id="voiceTest">▶ Probar voz</button><button id="generateAudio">Generar narración</button></div>
+<div class="notice"><strong>Sobre las voces:</strong> para incluir voces IA reales en el vídeo, conecta una cuenta de ElevenLabs y usa tu propia clave API. Sin clave, puedes probar una voz del navegador, pero esa voz de prueba no se incorpora al archivo exportado.</div>
+<div class="status" id="status">Listo. Pega un guion para empezar.</div>
+</section>
+<section class="panel">
+<h3>03 / Dirección y previsualización</h3>
+<div class="preview"><canvas id="screen" width="1280" height="720"></canvas><div class="empty" id="empty"><strong>Tu película aparecerá aquí</strong>Primero crea las escenas de tu guion.</div></div>
+<div class="previewbar"><span id="sceneCounter">Sin escenas</span><span id="duration">Duración estimada: —</span></div>
+<div class="progress"><i id="progress"></i></div>
+<div class="row"><button id="play" disabled>▶ Reproducir</button><button id="stop" disabled>■ Detener</button><button id="export" class="primary" disabled>↓ Exportar vídeo</button></div>
+<div class="scenes" id="scenes"></div>
+<div class="notice">La primera versión genera una película animada con fondos, títulos, subtítulos, narración y música ambiental. La exportación inicial es WebM (compatible con YouTube); la conversión a MP4 y la generación visual avanzada se incorporarán en siguientes fases.</div>
+</section></div>
+<div class="footer">NUCNA STUDIO · Proyecto experimental · Tus guiones se procesan en este navegador.</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('screen'),ctx=canvas.getContext('2d');
+let scenes=[],audioClips=[],selected=0,playing=false,stopFlag=false,mediaRecorder=null;
+const palettes=[['#101b38','#4d3b80','#81c9e8'],['#21152f','#8b426b','#f2a66d'],['#0b3038','#176b70','#7ce0cb'],['#241d17','#9b6b3f','#f4d18c'],['#101c30','#254d79','#9dbdf8']];
+function setStatus(t,type=''){ $('status').textContent=t;$('status').className='status '+type; }
+function parseScript(raw){
+ let blocks=raw.trim().split(/\n\s*\n+/).map(x=>x.trim()).filter(Boolean);
+ if(blocks.length===1 && !/^ESCENA\s*\d+/im.test(raw)){
+   const sentences=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[raw];
+   blocks=[];for(let i=0;i<sentences.length;i+=3)blocks.push(sentences.slice(i,i+3).join(' ').trim());
+ }
+ return blocks.map((block,i)=>{
+  const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);
+  let title='Escena '+(i+1),body=[];
+  for(const line of lines){const m=line.match(/^ESCENA\s*\d*\s*[-:—]\s*(.*)$/i);if(m){title=m[1]||title;}else if(!/^ESCENA\s*\d+$/i.test(line))body.push(line);}
+  if(!body.length)body=[title];
+  const narration=body.map(line=>line.replace(/^(Narrador|Narración|Voz en off)\s*:\s*/i,'').replace(/^([^:]{1,35})\s*:\s*/,'$1 dice: ')).join(' ');
+  return {title,body,narration,raw:block};
+ });
+}
+function drawScene(s,index=0,t=0){
+ const W=canvas.width,H=canvas.height,p=palettes[index%palettes.length],g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,p[0]);g.addColorStop(.55,p[1]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const drift=t*.00025;ctx.save();ctx.globalAlpha=.18;
+ for(let i=0;i<9;i++){let x=(i*173+Math.sin(drift+i)*65)%W,y=(i*97+Math.cos(drift+i)*50)%H;ctx.beginPath();ctx.arc(x,y,45+(i%3)*28,0,Math.PI*2);ctx.fillStyle=i%2?'#fff':'#9eeaff';ctx.fill();}
+ ctx.restore();
+ ctx.fillStyle='#ffffff18';ctx.fillRect(0,H*.68,W,H*.32);
+ ctx.fillStyle='#ffffff';ctx.font='700 20px system-ui';ctx.letterSpacing='5px';ctx.fillText('NUCNA STUDIO  /  '+String(index+1).padStart(2,'0'),72,82);
+ ctx.font='800 '+Math.max(34,Math.min(68,900/(s.title.length||1)))+'px system-ui';ctx.letterSpacing='0px';wrapText(s.title,ctx,72,H*.39,W-144,86);
+ ctx.fillStyle='#e7eaf6';ctx.font='400 27px system-ui';let caption=s.narration;wrapText(caption,ctx,76,H*.63,W-152,40,3);
+ ctx.fillStyle='#ffffff88';ctx.font='15px system-ui';ctx.fillText('UNA HISTORIA EN MOVIMIENTO',72,H-42);
+}
+function wrapText(text,c,x,y,max,lineH,maxLines=2){let words=text.split(/\s+/),line='',n=0;for(let w of words){let test=line?line+' '+w:w;if(c.measureText(test).width>max&&line){c.fillText(line,x,y+n*lineH);line=w;n++;if(n>=maxLines-1)break;}else line=test;}if(line){if(n===maxLines-1&&words.length>0&&c.measureText(line).width>max)line=line.slice(0,Math.max(0,line.length-3))+'…';c.fillText(line,x,y+n*lineH);}}
+function renderList(){ $('scenes').innerHTML='';scenes.forEach((s,i)=>{let el=document.createElement('div');el.className='scene'+(i===selected?' active':'');el.innerHTML='<div class="num">'+(i+1)+'</div><div><b></b><small></small></div>';el.querySelector('b').textContent=s.title;el.querySelector('small').textContent=s.narration.slice(0,90);el.onclick=()=>{selected=i;renderList();drawScene(s,i);};$('scenes').append(el);});$('sceneCounter').textContent=scenes.length+' escenas';$('duration').textContent='Duración estimada: '+Math.round(scenes.length*5)+' s';$('empty').style.display=scenes.length?'none':'block';$('play').disabled=!scenes.length;$('export').disabled=!scenes.length;}
+$('parse').onclick=()=>{if(!$('script').value.trim()){setStatus('Primero pega o escribe un guion.','bad');return;}scenes=parseScript($('script').value);audioClips=[];selected=0;renderList();drawScene(scenes[0],0);setStatus('Guion convertido en '+scenes.length+' escenas.','good');};
+$('sample').onclick=()=>{$('script').value='ESCENA 1 — La señal\nNarrador: La noche parecía tranquila, hasta que una luz desconocida atravesó el cielo.\n\nESCENA 2 — El descubrimiento\nNarrador: Alex salió de casa y encontró un extraño objeto brillando entre los árboles.\nAlex: ¿Qué demonios es esto?\n\nESCENA 3 — Algo despierta\nNarrador: El objeto comenzó a vibrar. Desde el interior llegó un sonido que Alex jamás olvidaría.\nAlex: Creo que no estamos solos.';$('parse').click();};
+async function eleven(text){const key=$('apiKey').value.trim(),voice=$('voiceId').value.trim();if(!key)throw Error('Añade tu API key de ElevenLabs para generar voces IA.');const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(voice)+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json','Accept':'audio/mpeg'},body:JSON.stringify({text,model_id:'eleven_multilingual_v2',voice_settings:{stability:.48,similarity_boost:.78,style:.25,use_speaker_boost:true}})});if(!r.ok){let msg=await r.text();throw Error('ElevenLabs ('+r.status+'): '+msg.slice(0,180));}return await r.arrayBuffer();}
+$('generateAudio').onclick=async()=>{if(!scenes.length){setStatus('Crea primero las escenas.','bad');return;}try{audioClips=[];for(let i=0;i<scenes.length;i++){setStatus('Generando voz '+(i+1)+' de '+scenes.length+'…');let b=await eleven(scenes[i].narration);audioClips.push(b);$('progress').style.width=((i+1)/scenes.length*100)+'%';}setStatus('Voces generadas correctamente. Ya puedes exportar el vídeo.','good');}catch(e){setStatus(e.message,'bad');}};
+$('voiceTest').onclick=async()=>{try{if($('apiKey').value.trim()){setStatus('Generando una prueba de voz…');const b=await eleven('Hola. Esta es una prueba de voz de Nucna Studio.');const u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));let a=new Audio(u);a.play();setStatus('Reproduciendo voz IA.','good');}else{let u=new SpeechSynthesisUtterance('Hola. Esta es una prueba de voz de Nucna Studio.');u.lang='es-ES';speechSynthesis.cancel();speechSynthesis.speak(u);setStatus('Probando la voz disponible en tu navegador. No se incluirá en el vídeo.');}}catch(e){setStatus(e.message,'bad');}};
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+async function exportMovie(){
+ if(!scenes.length)return;if(!audioClips.length){setStatus('Genera primero la narración para incluir las voces en el vídeo.','bad');return;}
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx){setStatus('Tu navegador no admite la exportación de audio.','bad');return;}
+ const ac=new AudioCtx(),dest=ac.createMediaStreamDestination(),master=ac.createGain();master.gain.value=.95;master.connect(dest);
+ const music=$('music').value;if(music!=='none'){const osc=ac.createOscillator(),gain=ac.createGain(),filter=ac.createBiquadFilter();osc.type='sine';osc.frequency.value=music==='mystery'?82:110;filter.type='lowpass';filter.frequency.value=music==='mystery'?180:260;gain.gain.value=.035;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();}
+ const decoded=[];for(let i=0;i<audioClips.length;i++){setStatus('Preparando audio '+(i+1)+'/'+audioClips.length+'…');decoded.push(await ac.decodeAudioData(audioClips[i].slice(0)));}
+ const dims=$('format').value;canvas.width=dims==='portrait'?720:dims==='square'?900:1280;canvas.height=dims==='portrait'?1280:dims==='square'?900:720;
+ const stream=canvas.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+ const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime){setStatus('Este navegador no permite grabar WebM. Prueba Chrome.','bad');return;}
+ const chunks=[];mediaRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};const done=new Promise(resolve=>mediaRecorder.onstop=()=>resolve());mediaRecorder.start(250);$('export').disabled=true;$('stop').disabled=false;
+ try{
+  let cursor=ac.currentTime+.35;
+  for(let i=0;i<scenes.length;i++){
+   const buf=decoded[i],src=ac.createBufferSource(),voiceGain=ac.createGain();src.buffer=buf;voiceGain.gain.value=1;src.connect(voiceGain);voiceGain.connect(master);const start=cursor;src.start(start);const dur=buf.duration+1.15;let frameStart=performance.now(),frameDur=dur*1000;
+   while(performance.now()-frameStart<frameDur){let elapsed=performance.now()-frameStart;drawScene(scenes[i],i,elapsed);await wait(33);}
+   cursor=start+dur;
+  }
+  mediaRecorder.stop();await done;const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nucna-studio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('¡Vídeo exportado! Descarga completada.','good');
+ }catch(e){if(mediaRecorder.state!=='inactive')mediaRecorder.stop();await done;setStatus('Error al exportar: '+e.message,'bad');}
+ finally{stream.getTracks().forEach(t=>t.stop());await ac.close();$('export').disabled=false;$('stop').disabled=true;$('progress').style.width='100%';}
+}
+$('export').onclick=exportMovie;
+$('stop').onclick=()=>{if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();};
+$('play').onclick=async()=>{if(!scenes.length)return;playing=true;stopFlag=false;$('stop').disabled=false;for(let i=0;i<scenes.length&&!stopFlag;i++){selected=i;renderList();let start=performance.now();while(performance.now()-start<3500&&!stopFlag){drawScene(scenes[i],i,performance.now()-start);await wait(33);}}playing=false;$('stop').disabled=true;};
+$('stop').addEventListener('click',()=>{stopFlag=true;});
+drawScene({title:'Tu próxima historia',narration:'Pega un guion para empezar a crear.'},0);
+</script></body></html>
