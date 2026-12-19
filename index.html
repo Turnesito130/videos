@@ -38,7 +38,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$('screen'),ctx=canvas.getContext('2d');
-let scenes=[],audioClips=[],speakerVoiceIds={},selected=0,playing=false,stopFlag=false,mediaRecorder=null,musicDataURL='',musicFileName='';
+let scenes=[],audioClips=[],speakerVoiceIds={},selected=0,playing=false,stopFlag=false,mediaRecorder=null,musicDataURL='',musicFileName='',previewAudioContext=null;
 const palettes=[['#101b38','#4d3b80','#81c9e8'],['#21152f','#8b426b','#f2a66d'],['#0b3038','#176b70','#7ce0cb'],['#241d17','#9b6b3f','#f4d18c'],['#101c30','#254d79','#9dbdf8']];
 function setStatus(t,type=''){ $('status').textContent=t;$('status').className='status '+type; }
 function parseScript(raw){
@@ -114,7 +114,32 @@ async function exportMovie(){
 }
 $('export').onclick=exportMovie;
 $('stop').onclick=()=>{if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();};
-$('play').onclick=async()=>{if(!scenes.length)return;playing=true;stopFlag=false;$('stop').disabled=false;for(let i=0;i<scenes.length&&!stopFlag;i++){selected=i;renderList();let start=performance.now();while(performance.now()-start<3500&&!stopFlag){drawScene(scenes[i],i,performance.now()-start);await wait(33);}}playing=false;$('stop').disabled=true;};
-$('stop').addEventListener('click',()=>{stopFlag=true;});
+async function playMoviePreview(){
+ if(!scenes.length||playing)return;
+ playing=true;stopFlag=false;$('stop').disabled=false;let ac=null;
+ const hasAudio=audioClips.length===scenes.length&&audioClips.every((a,i)=>Array.isArray(a)&&a.length===scenes[i].segments.length);
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(hasAudio&&AC){
+   ac=new AC();previewAudioContext=ac;await ac.resume();const master=ac.createGain();master.gain.value=.85;master.connect(ac.destination);
+   if(musicDataURL){const mb=await fetch(musicDataURL).then(r=>r.arrayBuffer()),buf=await ac.decodeAudioData(mb),src=ac.createBufferSource(),g=ac.createGain();src.buffer=buf;src.loop=true;g.gain.value=.16;src.connect(g);g.connect(master);src.start(ac.currentTime+.15);}
+   let cursor=ac.currentTime+.18;
+   for(let i=0;i<scenes.length&&!stopFlag;i++){
+    const parts=[];for(const clip of audioClips[i])parts.push(await ac.decodeAudioData(clip.slice(0)));
+    let offset=0;const offsets=[];for(const buf of parts){offsets.push(offset);const src=ac.createBufferSource();src.buffer=buf;src.connect(master);src.start(cursor+offset);offset+=buf.duration+.22;}
+    if(scenes[i].sfxDataURL){const fx=await ac.decodeAudioData(await fetch(scenes[i].sfxDataURL).then(r=>r.arrayBuffer())),src=ac.createBufferSource(),g=ac.createGain();src.buffer=fx;g.gain.value=.7;src.connect(g);g.connect(master);src.start(cursor);}
+    const dur=Math.max(2,offset+(scenes[i].hold??1.2)),start=performance.now();selected=i;renderList();
+    while(performance.now()-start<dur*1000&&!stopFlag){const elapsed=performance.now()-start,sec=elapsed/1000;let active=0;for(let j=0;j<offsets.length;j++)if(sec>=offsets[j])active=j;const seg=scenes[i].segments[active];drawScene(scenes[i],i,elapsed,seg?(seg.speaker==='Narrador'?seg.text:seg.speaker+' — '+seg.text):'',Math.min(1,sec/dur));await wait(33);}
+    cursor+=dur;
+   }
+  }else{
+   setStatus('Genera primero las voces para escuchar el audio. Ahora se reproduce solo la imagen.');
+   for(let i=0;i<scenes.length&&!stopFlag;i++){selected=i;renderList();const start=performance.now();while(performance.now()-start<3500&&!stopFlag){drawScene(scenes[i],i,performance.now()-start);await wait(33);}}
+  }
+ }catch(err){setStatus('Error en la previsualización: '+err.message,'bad');}
+ playing=false;$('stop').disabled=true;if(ac){await ac.close();previewAudioContext=null;}
+}
+$('play').onclick=playMoviePreview;
+$('stop').addEventListener('click',()=>{stopFlag=true;if(previewAudioContext){previewAudioContext.close().catch(()=>{});previewAudioContext=null;}});
 drawScene({title:'Tu próxima historia',narration:'Pega un guion para empezar a crear.'},0);
 </script></body></html>
