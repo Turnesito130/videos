@@ -163,9 +163,11 @@ function drawCartoonScene(s,index,t,captionOverride,progress){
  c.textAlign='left';c.fillStyle='#17202b';c.font='700 12px system-ui';c.fillText('NUCNA STUDIO  /  2D CARTOON',W*.055,H*.985);
  if(s.transition==='fade'){const a=progress<.12?1-progress/.12:progress>.88?(progress-.88)/.12:0;if(a>0){c.fillStyle='rgba(0,0,0,'+Math.min(1,a)+')';c.fillRect(0,0,W,H);}}
 }
-\nfunction drawScene(s,index=0,t=0,captionOverride=null,progress=0){
+
+function drawScene(s,index=0,t=0,captionOverride=null,progress=0){
  const style=resolveVisualStyle(s);
- if(style==='minimal'){drawMinimalScene(s,index,t,captionOverride,progress);return;}\n if(style==='cartoon'){drawCartoonScene(s,index,t,captionOverride,progress);return;}
+ if(style==='minimal'){drawMinimalScene(s,index,t,captionOverride,progress);return;}
+ if(style==='cartoon'){drawCartoonScene(s,index,t,captionOverride,progress);return;}
  if(style==='architecture'){drawArchitectureScene(s,index,t,captionOverride,progress);return;}
  const W=canvas.width,H=canvas.height,p=palettes[index%palettes.length],g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,p[0]);g.addColorStop(.55,p[1]);g.addColorStop(1,p[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  if(s.imageBitmap){const im=s.imageBitmap,base=Math.max(W/im.width,H/im.height);let z=1,px=0;if(s.motion==='zoom-in')z=1+.12*progress;else if(s.motion==='zoom-out')z=1.12-.12*progress;else if(s.motion==='pan-left'){z=1.12;px=(.12*progress-.06)*W;}else if(s.motion==='pan-right'){z=1.12;px=(.06-.12*progress)*W;}const scale=base*z,iw=im.width*scale,ih=im.height*scale;ctx.save();ctx.translate(px,0);ctx.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih);ctx.restore();const shade=ctx.createLinearGradient(0,0,0,H);shade.addColorStop(0,'#05081699');shade.addColorStop(.52,'#05081655');shade.addColorStop(1,'#050816dd');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);}
