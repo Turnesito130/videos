@@ -35,12 +35,15 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#speakerVoices input').count(), 1, 'Debe detectar el personaje Alex');
     assert.equal(await page.locator('#play').isEnabled(), true);
     const visualStyle = page.locator('#sceneEditor select').first();
+    await visualStyle.selectOption('cartoon');
+    assert.equal(await page.evaluate(() => scenes[0].visualStyle), 'cartoon', 'Debe permitir fijar el estilo cartoon 2D por escena');
     await visualStyle.selectOption('architecture');
     assert.equal(await page.evaluate(() => scenes[0].visualStyle), 'architecture', 'Debe permitir fijar el estilo arquitectónico por escena');
     await visualStyle.selectOption('minimal');
     assert.equal(await page.evaluate(() => scenes[0].visualStyle), 'minimal', 'Debe permitir fijar el estilo minimalista por escena');
     await page.evaluate(() => {
       drawScene(scenes[0], 0, 1200, 'Prueba visual', 0.5);
+      drawScene({ title: 'La aventura', narration: 'Alex encuentra un dinosaurio en el pasado' }, 1, 1200, 'Prueba cartoon', 0.5);
       drawScene({ title: 'Edificio residencial', narration: 'Construcción de una vivienda' }, 1, 1200, 'Prueba 3D', 0.5);
     });
     assert.equal(await page.locator('#export').isEnabled(), false, 'No debe exportar sin narración generada');
