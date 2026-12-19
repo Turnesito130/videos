@@ -1,0 +1,39 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+const html = fs.readFileSync('index.html', 'utf8');
+const match = html.match(/<script>([\\s\\S]*?)<\\/script>/);
+assert.ok(match, 'No se encontró el script principal');
+const js = match[1];
+new Function(js);
+
+const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+assert.deepEqual(duplicates, [], 'Hay IDs HTML duplicados');
+
+const refs = [...js.matchAll(/\\$\\('([^']+)'\\)/g)].map(m => m[1]);
+const missing = [...new Set(refs.filter(id => !ids.includes(id)))];
+assert.deepEqual(missing, [], 'Hay referencias a elementos HTML inexistentes');
+
+const parserSource = js.slice(js.indexOf('function parseScript'), js.indexOf('function drawScene'));
+assert.ok(parserSource.includes('function parseScript'), 'No se encontró parseScript');
+const parseScript = new Function(parserSource + '; return parseScript;')();
+
+const explicit = parseScript('ESCENA 1 — Inicio\\nNarrador: Hola\\nAlex: ¿Qué tal?\\n\\nESCENA 2 — Final\\nAlex: Adiós');
+assert.equal(explicit.length, 2, 'Debe detectar dos escenas');
+assert.equal(explicit[0].segments.length, 2, 'Debe separar dos voces');
+assert.equal(explicit[0].segments[1].speaker, 'Alex');
+
+const paragraphs = parseScript('Primer párrafo.\\n\\nSegundo párrafo.');
+assert.equal(paragraphs.length, 2, 'Debe separar párrafos en escenas');
+
+assert.equal(parseScript('').length, 0, 'Un guion vacío no debe crear escenas');
+assert.ok(js.includes('formatVersion:2'), 'Debe guardar proyectos en formato 2');
+assert.ok(js.includes('stopFlag=true'), 'Debe permitir detener reproducción/exportación');
+assert.ok(js.includes('nucna-output.mp4'), 'Debe conservar el flujo de conversión MP4');
+
+console.log('Nucna Studio: validación correcta.');
+console.log('✓ JavaScript válido');
+console.log('✓ IDs HTML únicos y referencias correctas');
+console.log('✓ Parser: escenas, párrafos y voces');
+console.log('✓ Guardado de proyectos y controles principales');
