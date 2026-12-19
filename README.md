@@ -2,10 +2,10 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual · versión 0.9
+## Estado actual · versión 1.0
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
-- Previsualización animada en formatos 16:9, 9:16 y 1:1.
+- Previsualización animada en formatos 16:9, 9:16 y 1:1.\n- Dos motores visuales por escena: minimalista cinematográfico (negro, geometría, líneas en perspectiva y luz central) y explicativo arquitectónico 2.5D (volúmenes isométricos, edificios, vegetación, vehículos, cámara animada y anotaciones de medidas).\n- Selector de estilo automático o manual en cada escena. El modo automático identifica vocabulario de arquitectura, construcción, ingeniería, edificios e infraestructuras; en los demás casos usa el estilo minimalista. La selección se conserva al guardar y abrir proyectos.
 - Imágenes por escena: puedes cargar imágenes locales o buscar imágenes en Wikimedia Commons sin API key. La atribución y la licencia se guardan en el proyecto y se muestran en el vídeo; revisa siempre los términos de cada archivo antes de publicarlo.
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
@@ -24,7 +24,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 1. Abre `index.html` en un navegador Chromium moderno o publica el repositorio con GitHub Pages.
 2. Pega el guion. Puedes separar escenas con encabezados como ESCENA 1 — Título; no hace falta dejar una línea en blanco entre encabezados.
 3. Pulsa Crear escenas.
-4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
+4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, elegir estilo visual automático, minimalista o arquitectónico, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
 5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje. Puedes subir música de fondo y efectos de sonido por escena.
 6. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
 7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
@@ -46,14 +46,14 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 ## Limitaciones de esta versión
 
 - La conversión a MP4 se ejecuta en el navegador y puede ser lenta o quedarse sin memoria con vídeos largos o equipos modestos. Mantén la pestaña abierta.
-- Puedes añadir imágenes propias a cada escena, pero todavía no se generan ilustraciones automáticamente con IA ni se mantiene automáticamente la identidad visual de los personajes.
+- El motor arquitectónico actual es una representación vectorial isométrica 2.5D generada en Canvas: no es un modelador 3D completo ni genera edificios personalizados a partir de cualquier guion. Para escenas arquitectónicas específicas se necesitarán modelos 3D reales o recursos visuales seleccionados.\n- Puedes añadir imágenes propias a cada escena, pero todavía no se generan ilustraciones automáticamente con IA ni se mantiene automáticamente la identidad visual de los personajes.
 - Si no subes música propia, el ambiente sonoro es un tono sintético básico, no música generada profesionalmente.
 - Los vídeos largos pueden requerir bastante memoria y tiempo del navegador.
 - El archivo de proyecto puede ocupar bastante espacio si incluye muchas imágenes; las imágenes se comprimen al guardarlo. La clave API y el audio generado no se incluyen, por seguridad y para evitar archivos enormes.
 
 ## Próximas fases
 
-1. Generación de imágenes originales por IA con continuidad visual de personajes.
+1. Integración de modelos 3D reales (GLB/GLTF) y una biblioteca de recursos para escenas arquitectónicas personalizadas.\n2. Generación de imágenes originales por IA con continuidad visual de personajes.
 2. Línea de tiempo visual multipista y edición fina de audio.
 3. Optimización de la conversión MP4 y procesamiento de vídeos largos.
 4. Backend seguro para proteger claves y conectar servicios.
@@ -61,8 +61,8 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 ## Pruebas automáticas
 
 GitHub Actions ejecuta:
-- `scripts/check.js`: sintaxis JavaScript, IDs HTML, referencias a elementos, parser de escenas y controles principales.
-- `scripts/browser-smoke.js`: prueba Chromium real de carga, creación de escenas, detección de personajes, edición, invalidación de voces antiguas, guardado y reapertura de proyectos, privacidad de la API key, selector de formato y exportación WebM con audio sintético de prueba.
+- `scripts/check.js`: sintaxis JavaScript, IDs HTML, referencias a elementos, parser de escenas, detección automática de estilos y controles principales.
+- `scripts/browser-smoke.js`: prueba Chromium real de carga, creación de escenas, detección de personajes, edición, invalidación de voces antiguas, guardado y reapertura de proyectos, privacidad de la API key, selector de formato, selección y persistencia de estilos visuales, renderizado de ambos motores y exportación WebM con audio sintético de prueba.
 
 La prueba WebM no consume créditos de ElevenLabs. La conversión MP4 con FFmpeg WebAssembly y la generación de voz real de ElevenLabs siguen necesitando una prueba manual en navegador con conexión y una cuenta/API key válida.
 
