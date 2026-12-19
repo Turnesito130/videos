@@ -34,6 +34,15 @@ const server = http.createServer((req, res) => {
     assert.match(await page.locator('#sceneCounter').textContent(), /3/);
     assert.equal(await page.locator('#speakerVoices input').count(), 1, 'Debe detectar el personaje Alex');
     assert.equal(await page.locator('#play').isEnabled(), true);
+    const visualStyle = page.locator('#sceneEditor select').first();
+    await visualStyle.selectOption('architecture');
+    assert.equal(await page.evaluate(() => scenes[0].visualStyle), 'architecture', 'Debe permitir fijar el estilo arquitectónico por escena');
+    await visualStyle.selectOption('minimal');
+    assert.equal(await page.evaluate(() => scenes[0].visualStyle), 'minimal', 'Debe permitir fijar el estilo minimalista por escena');
+    await page.evaluate(() => {
+      drawScene(scenes[0], 0, 1200, 'Prueba visual', 0.5);
+      drawScene({ title: 'Edificio residencial', narration: 'Construcción de una vivienda' }, 1, 1200, 'Prueba 3D', 0.5);
+    });
     assert.equal(await page.locator('#export').isEnabled(), false, 'No debe exportar sin narración generada');
 
     await page.evaluate(() => {
@@ -67,6 +76,7 @@ const server = http.createServer((req, res) => {
     assert.equal(project.formatVersion, 2);
     assert.equal(project.scenes.length, 3);
     assert.equal(project.scenes[0].title, 'La señal revisada');
+    assert.equal(project.scenes[0].visualStyle, 'minimal', 'El proyecto debe guardar el estilo visual de cada escena');
     assert.equal(Object.hasOwn(project, 'apiKey'), false, 'La API key no debe guardarse');
     assert.equal(JSON.stringify(project).includes('SECRET-API-KEY-TEST'), false, 'El secreto no debe aparecer en el JSON');
 
