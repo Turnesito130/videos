@@ -11,7 +11,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
 - Guardar y abrir proyectos `.json`, conservando escenas editadas, diálogos, orden, imágenes, efectos, música, voces asignadas y ajustes. También puede abrir proyectos antiguos de formato 1. La clave API nunca se guarda.
 - Generación de narración con ElevenLabs usando una API key que introduce el usuario.
-- Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna su Voice ID de ElevenLabs.
+- Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna un Voice ID de ElevenLabs.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
 - Validación de guion y bloqueo de generación de voces duplicada; los cambios de diálogo o Voice ID invalidan el audio anterior para evitar exportar voces desactualizadas.
 - Exportación con limpieza de recursos, gestión de errores y botón de detención funcional.
@@ -21,7 +21,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 
 ## Cómo usarlo
 
-1. Abre index.html en un navegador Chromium moderno o publica el repositorio con GitHub Pages.
+1. Abre `index.html` en un navegador Chromium moderno o publica el repositorio con GitHub Pages.
 2. Pega el guion. Puedes separar escenas con encabezados como ESCENA 1 — Título; no hace falta dejar una línea en blanco entre encabezados.
 3. Pulsa Crear escenas.
 4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
@@ -34,7 +34,7 @@ Sin una API key puedes probar la voz del navegador, pero esa voz de prueba no se
 
 ## Voces: limitación importante
 
-El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y permite asignar un Voice ID de ElevenLabs a cada uno. Si se deja vacío, utiliza la voz del narrador. Cada línea se genera como un fragmento independiente y se mezcla en orden. Todavía no hay sincronización labial. Eso está previsto para una siguiente fase.
+El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y permite asignar un Voice ID a cada uno. Si se deja vacío, utiliza la voz del narrador. Cada línea se genera como un fragmento independiente y se mezcla en orden. Todavía no hay sincronización labial.
 
 ## Privacidad y costes
 
@@ -56,15 +56,19 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 1. Generación de imágenes originales por IA con continuidad visual de personajes.
 2. Línea de tiempo visual multipista y edición fina de audio.
 3. Optimización de la conversión MP4 y procesamiento de vídeos largos.
-4. Backend seguro para proteger claves y conectar servicios de generación.
+4. Backend seguro para proteger claves y conectar servicios.
 
-## Comprobaciones automáticas
+## Pruebas automáticas
 
-El repositorio incluye `scripts/check.js` y GitHub Actions ejecuta comprobaciones de sintaxis JavaScript, IDs HTML, parser de escenas y funciones principales en cada cambio de `main`. Estas pruebas se ejecutan en cada push a `main` y en cada pull request. Comprueban el código y el parser, pero no sustituyen una prueba de exportación real en navegador.
+GitHub Actions ejecuta:
+- `scripts/check.js`: sintaxis JavaScript, IDs HTML, referencias a elementos, parser de escenas y controles principales.
+- `scripts/browser-smoke.js`: prueba Chromium real de carga, creación de escenas, detección de personajes, edición, guardado y reapertura de proyectos, privacidad de la API key y selector de formato.
+
+Las pruebas de navegador no consumen créditos de ElevenLabs ni prueban una exportación completa WebM/MP4. Esa validación requiere una sesión de navegador real con voces y archivos de audio de prueba.
 
 ## Publicar con GitHub Pages
 
-En Settings → Pages, elige Deploy from a branch, selecciona main y la carpeta / (root), y guarda.
+En Settings → Pages, elige Deploy from a branch, selecciona `main` y la carpeta `/ (root)`, y guarda. La publicación no se puede dar por confirmada hasta que GitHub muestre el despliegue activo.
 
 ---
 
