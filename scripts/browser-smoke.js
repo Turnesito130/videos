@@ -97,7 +97,7 @@ const server = http.createServer((req, res) => {
     ]);
     const videoPath = await videoDownload.path();
     assert.ok(videoPath, 'La exportación debe crear un archivo descargable');
-    assert.match(videoDownload.suggestedFilename(), /\\.webm$/i);
+    assert.match(videoDownload.suggestedFilename(), /\.webm$/i);
     assert.ok(fs.statSync(videoPath).size > 1000, 'El WebM exportado no debe estar vacío');
     assert.equal(await page.locator('#mp4').isEnabled(), true, 'Tras exportar WebM debe habilitarse la conversión MP4');
 
