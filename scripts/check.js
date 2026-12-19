@@ -29,6 +29,14 @@ assert.equal(paragraphs.length, 2, 'Debe separar párrafos en escenas');
 
 assert.equal(parseScript('').length, 0, 'Un guion vacío no debe crear escenas');
 assert.ok(js.includes('formatVersion:2'), 'Debe guardar proyectos en formato 2');
+assert.ok(js.includes('function drawMinimalScene'), 'Debe existir el motor minimalista cinematográfico');
+assert.ok(js.includes('function drawArchitectureScene'), 'Debe existir el motor arquitectónico 2.5D');
+assert.ok(js.includes('function resolveVisualStyle'), 'Debe existir la selección automática de estilo');
+assert.ok(js.includes("visualStyle:s.visualStyle||'auto'"), 'Debe persistir el estilo visual por escena');
+const styleSource = js.slice(js.indexOf('function resolveVisualStyle'), js.indexOf('function drawScene'));
+const resolveStyle = new Function(styleSource + '; return resolveVisualStyle;')();
+assert.equal(resolveStyle({title:'La señal',narration:'Una luz aparece en el cielo'}), 'minimal');
+assert.equal(resolveStyle({title:'El edificio',narration:'Comienza la construcción de una vivienda'}), 'architecture');
 assert.ok(js.includes('stopFlag=true'), 'Debe permitir detener reproducción/exportación');
 assert.ok(js.includes('nucna-output.mp4'), 'Debe conservar el flujo de conversión MP4');
 
