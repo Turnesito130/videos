@@ -88,12 +88,12 @@ async function exportMovie(){
  const chunks=[];mediaRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6500000});mediaRecorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};const done=new Promise(resolve=>mediaRecorder.onstop=()=>resolve());mediaRecorder.start(250);stopFlag=false;$('export').disabled=true;$('stop').disabled=false;
  try{
   let cursor=ac.currentTime+.35;
-  for(let i=0;i<scenes.length;i++){
+  for(let i=0;i<scenes.length&&!stopFlag;i++){
    const buf=decoded[i],src=ac.createBufferSource(),voiceGain=ac.createGain();src.buffer=buf;voiceGain.gain.value=1;src.connect(voiceGain);voiceGain.connect(master);const start=cursor;src.start(start);const dur=buf.duration+1.15;let frameStart=performance.now(),frameDur=dur*1000;
    while(performance.now()-frameStart<frameDur&&!stopFlag){let elapsed=performance.now()-frameStart;drawScene(scenes[i],i,elapsed);await wait(33);}
    cursor=start+dur;
   }
-  mediaRecorder.stop();await done;const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nucna-studio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('¡Vídeo exportado! Descarga completada.','good');
+  if(mediaRecorder.state==='recording')mediaRecorder.stop();await done;if(stopFlag){setStatus('Exportación detenida. No se ha descargado ningún vídeo.');return;}const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nucna-studio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('¡Vídeo exportado! Descarga completada.','good');
  }catch(e){if(mediaRecorder.state!=='inactive')mediaRecorder.stop();await done;setStatus('Error al exportar: '+e.message,'bad');}
  finally{stream.getTracks().forEach(t=>t.stop());await ac.close();$('export').disabled=false;$('stop').disabled=true;if(!stopFlag)$('progress').style.width='100%';}
 }
