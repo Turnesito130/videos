@@ -53,7 +53,7 @@ function parseScript(raw){
   let title='Escena '+(i+1),body=[];
   for(const line of lines){const m=line.match(/^ESCENA\s*\d*\s*[-:—]\s*(.*)$/i);if(m){title=m[1]||title;}else if(!/^ESCENA\s*\d+$/i.test(line))body.push(line);}
   if(!body.length)body=[title];
-  const segments=body.map(line=>{const m=line.match(/^([^:]{1,35})\\s*:\\s*(.*)$/);return m?{speaker:m[1].trim(),text:m[2].trim()}:{speaker:'Narrador',text:line};}).filter(x=>x.text);
+  const segments=body.map(line=>{const m=line.match(/^([^:]{1,35})\s*:\s*(.*)$/);return m?{speaker:m[1].trim(),text:m[2].trim()}:{speaker:'Narrador',text:line};}).filter(x=>x.text);
   const narration=segments.map(x=>x.speaker==='Narrador'?x.text:x.speaker+': '+x.text).join(' ');
   return {title,body,narration,segments,raw:block};
  });
