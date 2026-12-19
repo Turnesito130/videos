@@ -7,6 +7,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.
 - Generación de narración con ElevenLabs usando una API key que introduce el usuario.
+- Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna su Voice ID de ElevenLabs.
 - Audio ambiental sintético sencillo (tonos, no una composición musical completa).
 - Exportación WebM con voz y ambiente mezclados. YouTube admite WebM.
 
@@ -23,7 +24,7 @@ Sin una API key puedes probar la voz del navegador, pero esa voz de prueba no se
 
 ## Voces: limitación importante
 
-La versión actual genera una sola voz de narrador para todo el guion. Los nombres de personajes se convierten en texto narrado; todavía no se asigna una voz distinta a cada personaje ni hay sincronización labial. Eso está previsto para una siguiente fase.
+El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y permite asignar un Voice ID de ElevenLabs a cada uno. Si se deja vacío, utiliza la voz del narrador. Cada línea se genera como un fragmento independiente y se mezcla en orden. Todavía no hay sincronización labial. Eso está previsto para una siguiente fase.
 
 ## Privacidad y costes
 
@@ -41,12 +42,11 @@ La versión actual genera una sola voz de narrador para todo el guion. Los nombr
 
 ## Próximas fases
 
-1. Voces diferenciadas por personaje y control de pronunciación.
-2. Motor visual con imágenes generadas y continuidad de personajes.
-3. Música y efectos de sonido reales.
-4. Editor de línea de tiempo, subtítulos temporizados y transiciones.
-5. Exportación MP4 y optimización para vídeos largos.
-6. Backend opcional para proteger credenciales si se añaden integraciones de servidor.
+1. Motor visual con imágenes por escena y continuidad de personajes.
+2. Música y efectos de sonido reales.
+3. Editor de línea de tiempo, subtítulos temporizados y transiciones.
+4. Exportación MP4 y optimización para vídeos largos.
+5. Backend opcional para proteger credenciales si se añaden integraciones de servidor.
 
 ## Publicar con GitHub Pages
 
