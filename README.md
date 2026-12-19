@@ -6,6 +6,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.
+- Imágenes propias por escena: puedes cargar una imagen local (máximo 15 MB) y se usa como fondo en la vista previa y en el vídeo exportado.
 - Generación de narración con ElevenLabs usando una API key que introduce el usuario.
 - Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna su Voice ID de ElevenLabs.
 - Audio ambiental sintético sencillo (tonos, no una composición musical completa).
@@ -16,9 +17,11 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 1. Abre index.html en un navegador Chromium moderno o publica el repositorio con GitHub Pages.
 2. Pega el guion. Puedes separar escenas con encabezados como ESCENA 1 — Título; no hace falta dejar una línea en blanco entre encabezados.
 3. Pulsa Crear escenas.
-4. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
-5. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
-6. Elige el formato y pulsa Exportar vídeo.
+4. En cada escena, añade opcionalmente una imagen desde tu dispositivo.
+5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje.
+6. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
+7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
+8. Elige el formato y pulsa Exportar vídeo.
 
 Sin una API key puedes probar la voz del navegador, pero esa voz de prueba no se incorpora al archivo exportado.
 
@@ -36,7 +39,7 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 ## Limitaciones de esta versión
 
 - Exporta WebM, no MP4.
-- Las escenas usan fondos y gráficos animados generados por código; todavía no se crean ilustraciones cinematográficas originales.
+- Puedes añadir imágenes propias a cada escena, pero todavía no se generan ilustraciones automáticamente con IA ni se mantiene automáticamente la identidad visual de los personajes.
 - El ambiente sonoro es un tono sintético básico, no música generada profesionalmente.
 - Los vídeos largos pueden requerir bastante memoria y tiempo del navegador.
 
