@@ -343,6 +343,9 @@ async function nucnaGenerateVideoForSelectedScene(){
  finally{btn.disabled=false;btn.textContent=original;}
 }
 $('generateVideo').addEventListener('click',nucnaGenerateVideoForSelectedScene);
+$('format').addEventListener('change',()=>{$('videoRatio').value=$('format').value==='portrait'?'9:16':$('format').value==='square'?'1:1':'16:9';});
+$('scenes').addEventListener('click',event=>{if(!event.target.closest('.scene'))return;const scene=scenes[selected];if(scene)$('videoPrompt').value=scene.visualPrompt||((scene.title||'')+'. '+(scene.narration||''));});
+
 $('videoModel').addEventListener('change',()=>{
  const model=$('videoModel').value,allowed=model==='MiniMax-H3'?['480P','768P','2K']:model==='MiniMax-H3-MG'?['768P','2K']:model.includes('Max')?['480P','768P','1080P']:['480P','768P'];
  for(const option of $('videoResolution').options)option.disabled=!allowed.includes(option.value);
