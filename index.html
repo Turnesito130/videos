@@ -11,7 +11,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">N</div><div><h1>NUCNA STUDIO</h1><small>Tu idea. Tu guion. Tu película.</small></div></div><div class="pill">STUDIO PREVIEW · 1.5</div></header>
 <section class="hero"><h2>De una idea a una película.</h2><p>Organiza escenas, dirige el aspecto visual, asigna voces y prepara una exportación con sonido.</p></section>
-<div class="notice" style="margin:-10px 0 18px"><strong>Motor visual actual:</strong> animación 2D/2.5D generada en el navegador e imágenes que añadas o selecciones. La generación automática de escenas de vídeo con IA todavía no está conectada; no vamos a fingir que ya funciona.</div>
+<div class="notice" style="margin:-10px 0 18px"><strong>Motores visuales:</strong> storyboard 2D/2.5D local y clips de vídeo generativo MiniMax H3 para escenas individuales. El montaje final todavía no incorpora automáticamente esos clips; se indica claramente en cada resultado.</div>
 <div class="layout">
 <section class="panel">
 <h3>01 / Tu guion</h3>
@@ -336,7 +336,7 @@ async function nucnaGenerateVideoForSelectedScene(){
   }
   if(!task||task.status!=='succeeded'||!task.video_url)throw Error('La tarea sigue en proceso. Conserva el ID '+created.task_id+' y vuelve a consultar más tarde.');
   scene.aiVideoUrl=task.video_url;
-  const player=$('aiVideoPreview');player.src=task.video_url;player.style.display='block';$('aiVideoLink').innerHTML='Clip generado. <a href="'+task.video_url.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">Abrir / descargar vídeo</a>. La URL del proveedor puede ser temporal.';
+  const player=$('aiVideoPreview');player.src=task.video_url;player.style.display='block';const safeVideoUrl=new URL(task.video_url);if(safeVideoUrl.protocol!=='https:')throw Error('MiniMax devolvió una URL de vídeo no segura.');const link=document.createElement('a');link.href=safeVideoUrl.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Abrir / descargar vídeo';$('aiVideoLink').replaceChildren(document.createTextNode('Clip generado. '),link,document.createTextNode('. La URL del proveedor puede ser temporal.'));
   $('videoStatus').textContent='Clip IA terminado para «'+scene.title+'». Se ha guardado la referencia en el proyecto; todavía no se mezcla automáticamente en el montaje WebM/MP4.';
   setStatus('Clip IA generado. Puedes verlo en la sección de vídeo generativo.','good');
  }catch(error){$('videoStatus').textContent='Error: '+error.message;setStatus('Generación IA: '+error.message,'bad');}
