@@ -46,17 +46,17 @@ const palettes=[['#101b38','#4d3b80','#81c9e8'],['#21152f','#8b426b','#f2a66d'],
 function syncExportButton(){const valid=audioClips.length===scenes.length&&scenes.length>0&&audioClips.every((clips,i)=>Array.isArray(clips)&&clips.length===scenes[i].segments.length);$('export').disabled=!valid;}
 function setStatus(t,type=''){ $('status').textContent=t;$('status').className='status '+type; }
 function parseScript(raw){
- const heading=/^(?:ESCENA|SCENE)\\s*\\d*\\s*[-:—]/im;
+ const heading=/^(?:ESCENA|SCENE)\s*\d*\s*[-:—]/im;
  const hasHeadings=heading.test(raw);
-  let blocks=(hasHeadings?raw.split(/(?=^(?:ESCENA|SCENE)\\s*\\d*\\s*[-:—])/im):raw.trim().split(/\\n\\s*\\n+/)).map(x=>x.trim()).filter(Boolean);
- if(blocks.length===1 && !/^(?:ESCENA|SCENE)\\s*\\d+/im.test(raw)){
+  let blocks=(hasHeadings?raw.split(/(?=^(?:ESCENA|SCENE)\s*\d*\s*[-:—])/im):raw.trim().split(/\n\s*\n+/)).map(x=>x.trim()).filter(Boolean);
+ if(blocks.length===1 && !/^(?:ESCENA|SCENE)\s*\d+/im.test(raw)){
    const sentences=raw.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[raw];
    blocks=[];for(let i=0;i<sentences.length;i+=3)blocks.push(sentences.slice(i,i+3).join(' ').trim());
  }
  return blocks.map((block,i)=>{
   const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);
   let title='Escena '+(i+1),body=[];
-  for(const line of lines){const m=line.match(/^(?:ESCENA|SCENE)\\s*\\d*\\s*[-:—]\\s*(.*)$/i);if(m){title=m[1]||title;}else if(!/^(?:ESCENA|SCENE)\\s*\\d+$/i.test(line))body.push(line);}
+  for(const line of lines){const m=line.match(/^(?:ESCENA|SCENE)\s*\d*\s*[-:—]\s*(.*)$/i);if(m){title=m[1]||title;}else if(!/^(?:ESCENA|SCENE)\s*\d+$/i.test(line))body.push(line);}
   if(!body.length)body=[title];
   const segments=body.map(line=>{const m=line.match(/^([^:]{1,35})\s*:\s*(.*)$/);return m?{speaker:m[1].trim(),text:m[2].trim()}:{speaker:'Narrador',text:line};}).filter(x=>x.text);
   const narration=segments.map(x=>x.speaker==='Narrador'?x.text:x.speaker+': '+x.text).join(' ');
