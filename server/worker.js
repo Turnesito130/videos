@@ -14,6 +14,7 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const allowed = env.ALLOWED_ORIGIN || "";
     const cors = corsHeaders(origin, allowed);
+    if (!allowed) return json({error:"ALLOWED_ORIGIN is not configured"},503);
     if (request.method === "OPTIONS") return new Response(null, {status:204, headers:cors});
     const url = new URL(request.url);
     if (url.pathname !== "/api/tts") return json({error:"Not found"},404,cors);
@@ -21,7 +22,8 @@ export default {
     if (allowed && origin !== allowed) return json({error:"Origin not allowed"},403,cors);
     let body;
     try { body = await request.json(); } catch { return json({error:"Invalid JSON"},400,cors); }
-    const provider = body.provider === "elevenlabs" ? "elevenlabs" : "deepgram";
+    if (!["deepgram","elevenlabs"].includes(body.provider)) return json({error:"Unsupported speech provider"},400,cors);
+    const provider = body.provider;
     const text = typeof body.text === "string" ? body.text.trim() : "";
     const voice = typeof body.voice === "string" ? body.voice.trim() : "";
     if (!text || text.length > 5000) return json({error:"Text must contain between 1 and 5000 characters"},400,cors);
