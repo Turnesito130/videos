@@ -107,7 +107,7 @@ const server = http.createServer((req, res) => {
       view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true);
       view.setUint16(34, 16, true); write(36, 'data'); view.setUint32(40, samples * 2, true);
       for (let i = 0; i < samples; i++) view.setInt16(44 + i * 2, Math.sin(2 * Math.PI * 440 * i / sampleRate) * 4500, true);
-      audioClips = [[wav]];
+      audioClips = [scenes[0].segments.map(() => wav)];
       syncExportButton();
     });
     const [videoDownload] = await Promise.all([
