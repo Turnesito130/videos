@@ -83,3 +83,20 @@ En Settings → Pages, elige Deploy from a branch, selecciona `main` y la carpet
 ---
 
 Nucna Studio · prototipo experimental
+
+
+## Voces IA con servidor seguro (nueva integración)
+
+Nucna Studio ahora permite seleccionar **Deepgram Aura-2** o **ElevenLabs** desde el editor. La clave del proveedor ya no se escribe en el navegador: se configura como secreto de Cloudflare Worker.
+
+### Activación de voces
+
+1. Sigue las instrucciones de [server/README.md](server/README.md) para desplegar el Worker.
+2. Configura `DEEPGRAM_API_KEY` y/o `ELEVENLABS_API_KEY` como secretos del Worker.
+3. En Nucna Studio, selecciona el motor de voz y pega la URL del Worker.
+4. Para inglés, Deepgram Aura-2 incluye `aura-2-thalia-en`; para español, el Worker permite `aura-2-nestor-es`, `aura-2-alvaro-es` y `aura-2-agustina-es`.
+5. Asigna un ID de voz distinto a cada personaje si quieres voces diferentes.
+
+La clave nunca se incluye en el HTML ni en el JSON del proyecto. Las llamadas a los proveedores se hacen desde el Worker. El uso de los proveedores puede consumir créditos.
+
+**Importante:** esta integración añade voz IA protegida; todavía no integra la generación de clips de vídeo Hailuo/MiniMax. El motor visual del navegador sigue siendo el generador Canvas/SVG descrito en las limitaciones anteriores. No se debe confundir con vídeo generativo.
