@@ -39,8 +39,8 @@ assert.ok(js.includes('formatVersion:2'), 'Debe guardar proyectos en formato 2')
 assert.ok(js.includes('function drawMinimalScene'), 'Debe existir el motor minimalista cinematográfico');
 assert.ok(js.includes('function drawCartoonScene'), 'Debe existir el motor de animación 2D cartoon');
 assert.ok(js.includes('function drawArchitectureScene'), 'Debe existir el motor arquitectónico 2.5D');
-assert.ok(html.includes('21m00Tcm4TlvDq8ikWAM'), 'Debe ofrecer la voz femenina Rachel de ElevenLabs');
-assert.ok(html.includes('pNInz6obpgDQGcFmaJgB'), 'Debe ofrecer la voz masculina Adam de ElevenLabs');
+assert.ok(html.includes('zfq0mjESBX0oZFsBn17V'), 'Debe ofrecer la voz femenina Annabella del espacio ElevenLabs');
+assert.ok(html.includes('xGlGKBuNUZYW7Vx2RHol'), 'Debe ofrecer la voz masculina Alex del espacio ElevenLabs');
 assert.ok(js.includes('function resolveVisualStyle'), 'Debe existir la selección automática de estilo');
 assert.ok(js.includes("visualStyle:s.visualStyle||'auto'"), 'Debe persistir el estilo visual por escena');
 const styleSource = js.slice(js.indexOf('function resolveVisualStyle'), js.indexOf('function drawScene'));
