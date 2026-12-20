@@ -35,3 +35,18 @@ This Cloudflare Worker keeps provider API keys on the server. The browser sends 
 ## Current scope
 
 This service adds secure text-to-speech. It does **not** yet generate Hailuo/MiniMax video clips. Video generation is a separate asynchronous API integration and should be added with explicit cost estimates, task polling, and download handling.
+
+
+## MiniMax / Hailuo video generation
+
+The Worker also exposes an asynchronous MiniMax H3 video API:
+
+- `POST /api/video` with JSON `{ "prompt": "...", "model": "MiniMax-H3", "duration": 5, "resolution": "768P", "ratio": "16:9", "generate_audio": true }` returns a `task_id`.
+- `GET /api/video/{task_id}` returns the provider task status and, when ready, `video_url`.
+- Configure the encrypted Worker secret `MINIMAX_API_KEY` with `wrangler secret put MINIMAX_API_KEY`.
+- The provider task is asynchronous. Poll the status endpoint; do not submit the same prompt repeatedly while a task is running.
+- Video generation is pay-as-you-go and may cost money. Check the MiniMax console pricing and balance before use.
+
+Supported models, durations and resolution combinations are validated by the Worker. Text-to-video currently sends a prompt only; image/reference-to-video inputs are not yet exposed by this Worker.
+
+**Public deployment warning:** CORS is not authentication; command-line clients can spoof an Origin header. Before sharing a public Worker, configure Cloudflare rate limiting and an abuse-control/authentication layer. Never expose provider keys in the browser or repository.
