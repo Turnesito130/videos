@@ -32,6 +32,9 @@ const server = http.createServer((req, res) => {
     await page.getByRole('button', { name: /Cargar ejemplo/ }).click();
     assert.equal(await page.locator('#scenes > .scene:nth-child(2n+1)').count(), 3, 'El ejemplo debe crear tres escenas');
     assert.match(await page.locator('#sceneCounter').textContent(), /3/);
+    await page.getByRole('button', { name: /Generar ilustraciones automáticas/ }).click();
+    await page.waitForFunction(() => scenes.every(scene => scene.autoArtwork && scene.imageBitmap));
+    assert.equal(await page.evaluate(() => scenes.filter(scene => scene.autoArtwork).length), 3, 'Debe ilustrar automáticamente todas las escenas');
     assert.equal(await page.locator('#speakerVoices input').count(), 1, 'Debe detectar el personaje Alex');
     assert.equal(await page.locator('#play').isEnabled(), true);
     const visualStyle = page.locator('#sceneEditor select').first();
