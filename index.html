@@ -337,7 +337,7 @@ function nucnaSceneSvg(scene,index,heroName,heroColor){
 }
 async function nucnaGenerateStoryboard(){
  if(!Array.isArray(scenes)||!scenes.length){setStatus('Primero crea las escenas de tu guion.','bad');return;}
- const btn=$('nucnaAutoArt');if(btn){btn.disabled=true;btn.textContent='Creando ilustraciones…';}
+ const btn=document.getElementById('nucnaAutoArt');if(btn){btn.disabled=true;btn.textContent='Creando ilustraciones…';}
  try{
   const existing=scenes.filter(x=>x.imageBitmap).length;if(existing&&!confirm('Hay '+existing+' escenas con imágenes. La generación automática las sustituirá. ¿Continuar?'))return;
   const speakers=[...new Set(scenes.flatMap(x=>(x.segments||[]).map(y=>y.speaker)).filter(x=>x&&!/^(narrador|narración|voz en off)$/i.test(x)))];
@@ -353,7 +353,7 @@ async function nucnaGenerateStoryboard(){
  finally{if(btn){btn.disabled=false;btn.textContent='✦ Generar ilustraciones automáticas';}}
 }
 (function initNucnaAutoArt(){
- const target=document.querySelector('.previewbar');if(!target||$('nucnaAutoArt'))return;
+ const target=document.querySelector('.previewbar');if(!target||document.getElementById('nucnaAutoArt'))return;
  const btn=document.createElement('button');btn.id='nucnaAutoArt';btn.className='primary';btn.textContent='✦ Generar ilustraciones automáticas';btn.style.width='100%';btn.style.margin='4px 0 12px';btn.title='Crea una ilustración original por escena sin servicios externos ni créditos.';btn.addEventListener('click',nucnaGenerateStoryboard);target.insertAdjacentElement('afterend',btn);
  const note=document.createElement('div');note.className='hint';note.textContent='Ilustrador local: genera escenarios y un protagonista coherente sin conexión a servicios de pago. No es un modelo generativo de imágenes.';btn.insertAdjacentElement('afterend',note);
 })();
