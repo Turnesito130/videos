@@ -58,6 +58,11 @@ assert.ok(worker.includes('/api/video'), 'El Worker debe exponer la generación 
 assert.ok(worker.includes('/v2/video_generation'), 'La generación debe usar el endpoint oficial de MiniMax H3');
 assert.ok(worker.includes('/v2/query/video_generation/'), 'La consulta debe usar el endpoint oficial de tareas MiniMax');
 assert.ok(worker.includes('Origin not allowed'), 'El Worker debe validar el origen permitido');
+assert.ok(html.includes('id="generateVideo"'), 'La interfaz debe permitir generar clips IA por escena');
+assert.ok(html.includes('id="videoModel"'), 'La interfaz debe exponer el modelo de vídeo');
+assert.ok(js.includes('aiVideoUrl:s.aiVideoUrl||'), 'El proyecto debe conservar la referencia del clip IA de cada escena');
+assert.ok(js.includes("scene.aiVideoTaskId=created.task_id"), 'El proyecto debe conservar el ID de tarea para seguimiento');
+
 
 
 console.log('Nucna Studio: validación correcta.');
