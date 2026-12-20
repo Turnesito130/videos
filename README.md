@@ -15,7 +15,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
 - Guardar y abrir proyectos `.json`, conservando escenas editadas, diálogos, orden, imágenes, efectos, música, voces asignadas y ajustes. También puede abrir proyectos antiguos de formato 1. La clave API nunca se guarda.
-- Generación de narración mediante Deepgram Aura-2 o ElevenLabs a través de un Cloudflare Worker seguro. Incluye presets de ElevenLabs Rachel (voz femenina tranquila) y Adam (voz masculina natural), además de voces Deepgram en inglés y español.
+- Generación de narración mediante Deepgram Aura-2 o ElevenLabs a través de un Cloudflare Worker seguro. Incluye presets de ElevenLabs Annabella (voz femenina tranquila, inglés británico) y Alex (voz masculina natural para explicaciones), además de voces Deepgram en inglés y español.
 - Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna un Voice ID compatible con el motor elegido.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
 - Validación de guion y bloqueo de generación de voces duplicada; los cambios de diálogo o Voice ID invalidan el audio anterior para evitar exportar voces desactualizadas.
@@ -31,7 +31,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 3. Pulsa Crear escenas.
 4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, elegir estilo visual automático, minimalista o arquitectónico, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
 5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje. Puedes subir música de fondo y efectos de sonido por escena.
-6. Configura la URL del Cloudflare Worker y selecciona Deepgram o ElevenLabs. Para ElevenLabs puedes probar Rachel (narradora tranquila) o Adam (voz masculina natural); necesitas tu propia clave API de ElevenLabs guardada como secreto en Cloudflare. Pulsa Generar narración. El botón Cargar ejemplo ofrece ahora un guion de curiosidades en inglés.
+6. Configura la URL del Cloudflare Worker y selecciona Deepgram o ElevenLabs. Para ElevenLabs puedes probar Annabella (narradora tranquila, inglés británico) o Alex (voz masculina natural para explicaciones); necesitas tu propia clave API de ElevenLabs guardada como secreto en Cloudflare. Pulsa Generar narración. El botón Cargar ejemplo ofrece ahora un guion de curiosidades en inglés.
 7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
 8. Elige el formato y pulsa Exportar WebM. Si quieres MP4, pulsa Convertir a MP4 después de exportar.
 
