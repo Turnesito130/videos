@@ -1,0 +1,8 @@
+name = "nucna-studio-api"
+main = "worker.js"
+compatibility_date = "2026-12-20"
+
+[vars]
+# Set this to the exact public origin where Nucna Studio is hosted.
+# Example: https://turnesito130.github.io
+ALLOWED_ORIGIN = "https://turnesito130.github.io"
