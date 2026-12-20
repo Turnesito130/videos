@@ -28,6 +28,7 @@ const english = parseScript('SCENE 1 — The mystery\nNarrator: Why does this ha
 assert.equal(english.length, 2, 'The parser must recognize English SCENE headings');
 assert.equal(english[0].title, 'The mystery');
 assert.equal(english[0].segments.length, 2, 'English scenes must preserve character dialogue');
+assert.equal(english[0].narration, 'Why does this happen? Alex: I have no idea.', 'Narrator labels must not be spoken aloud');
 
 
 const paragraphs = parseScript('Primer párrafo.\n\nSegundo párrafo.');
