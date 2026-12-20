@@ -1,0 +1,37 @@
+# Nucna Studio — Secure speech API
+
+This Cloudflare Worker keeps provider API keys on the server. The browser sends only the selected provider, voice ID and text to this Worker.
+
+## Deploy
+
+1. Install Node.js and Wrangler, then sign in to Cloudflare:
+   `npm install -g wrangler`
+   `wrangler login`
+2. From this folder, deploy:
+   `wrangler deploy`
+3. Add provider keys as encrypted Worker secrets (never commit them):
+   `wrangler secret put DEEPGRAM_API_KEY`
+   `wrangler secret put ELEVENLABS_API_KEY`
+   You can configure only one provider if you only want to use that provider.
+4. Set `ALLOWED_ORIGIN` in `wrangler.toml` to the exact origin serving Nucna Studio, then redeploy.
+5. Copy the Worker URL (for example `https://nucna-studio-api.<account>.workers.dev`) into the editor's **URL del servidor seguro** field.
+
+## Endpoint
+
+- `POST /api/tts`
+- JSON: `{ "provider": "deepgram", "voice": "aura-2-thalia-en", "text": "Hello world" }`
+- Returns MP3 audio bytes.
+- Supported Deepgram voices are allow-listed in `worker.js`. Add only documented voice IDs to that list.
+- ElevenLabs accepts the account's own voice IDs when `ELEVENLABS_API_KEY` is configured.
+
+## Security
+
+- Keys are Cloudflare Worker secrets and never sent to the browser.
+- The Worker checks the configured origin, limits text length, and allow-lists Deepgram voice IDs.
+- Do not paste API keys into the editor, HTML, GitHub issues, commits, or project JSON.
+- Provider usage may incur charges. Check your account limits and confirm usage before generating long scripts.
+- GitHub Pages cannot run this Worker itself; it must be deployed separately.
+
+## Current scope
+
+This service adds secure text-to-speech. It does **not** yet generate Hailuo/MiniMax video clips. Video generation is a separate asynchronous API integration and should be added with explicit cost estimates, task polling, and download handling.
