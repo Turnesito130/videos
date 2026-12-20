@@ -2,7 +2,7 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual · versión 1.5
+## Estado actual · versión 1.6
 
 - Editor de guion con separación de escenas por encabezados ESCENA o SCENE, y detección de Narrador/Narrator y personajes.
 - Nombre de proyecto persistente en archivos JSON y nombres de exportación WebM/MP4 personalizados.
@@ -15,6 +15,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
 - Guardar y abrir proyectos `.json`, conservando escenas editadas, diálogos, orden, imágenes, efectos, música, voces asignadas y ajustes. También puede abrir proyectos antiguos de formato 1. La clave API nunca se guarda.
+- **Clips de vídeo generativo MiniMax H3/Hailuo por escena:** desde la interfaz se envía un prompt a través del Worker, se crea una tarea asíncrona, se consulta su estado y se previsualiza/abre el clip cuando termina. Requiere el secreto `MINIMAX_API_KEY` y saldo/créditos de API; no se considera gratuito. Los clips todavía no se mezclan automáticamente en la exportación final.
 - Generación de narración mediante Deepgram Aura-2 o ElevenLabs a través de un Cloudflare Worker seguro. Incluye presets de ElevenLabs Annabella (voz femenina tranquila, inglés británico) y Alex (voz masculina natural para explicaciones), además de voces Deepgram en inglés y español.
 - Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna un Voice ID compatible con el motor elegido.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
