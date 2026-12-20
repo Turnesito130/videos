@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const worker = fs.readFileSync('server/worker.js', 'utf8');
 const match = html.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(match, 'No se encontró el script principal');
 const js = match[1];
@@ -50,6 +51,14 @@ assert.equal(resolveStyle({title:'Edificio',narration:'Construcción de una casa
 assert.equal(resolveStyle({title:'El edificio',narration:'Comienza la construcción de una vivienda'}), 'architecture');
 assert.ok(js.includes('stopFlag=true'), 'Debe permitir detener reproducción/exportación');
 assert.ok(js.includes('nucna-output.mp4'), 'Debe conservar el flujo de conversión MP4');
+assert.ok(!js.includes("async function imageBitmapToDataURL"), 'La serialización de imágenes debe ser síncrona para conservar la activación de descarga del navegador');
+assert.ok(js.includes("$('saveProject').onclick=()=>"), 'Guardar proyecto debe iniciar la descarga dentro del gesto del usuario');
+assert.ok(worker.includes('MINIMAX_API_KEY'), 'El Worker debe admitir la clave privada de MiniMax');
+assert.ok(worker.includes('/api/video'), 'El Worker debe exponer la generación y consulta de vídeo MiniMax');
+assert.ok(worker.includes('/v2/video_generation'), 'La generación debe usar el endpoint oficial de MiniMax H3');
+assert.ok(worker.includes('/v2/query/video_generation/'), 'La consulta debe usar el endpoint oficial de tareas MiniMax');
+assert.ok(worker.includes('Origin not allowed'), 'El Worker debe validar el origen permitido');
+
 
 console.log('Nucna Studio: validación correcta.');
 console.log('✓ JavaScript válido');
