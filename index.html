@@ -314,8 +314,8 @@ drawScene({title:'Tu próxima historia',narration:'Pega un guion para empezar a 
 
 async function nucnaGenerateVideoForSelectedScene(){
  const scene=scenes[selected];if(!scene){$('videoStatus').textContent='Primero crea y selecciona una escena.';return;}
- const endpoint=$('apiEndpoint').value.trim().replace(/\\/$/,'');
- if(!/^https:\\/\\//i.test(endpoint)){$('videoStatus').textContent='Introduce primero la URL HTTPS de tu Cloudflare Worker.';return;}
+ const rawEndpoint=$('apiEndpoint').value.trim();const endpoint=rawEndpoint.endsWith('/')?rawEndpoint.slice(0,-1):rawEndpoint;
+ if(!endpoint.startsWith('https://')){$('videoStatus').textContent='Introduce primero la URL HTTPS de tu Cloudflare Worker.';return;}
  const prompt=$('videoPrompt').value.trim()||scene.visualPrompt||((scene.title||'Cinematic scene')+'. '+(scene.narration||'')+' Cinematic camera movement, detailed environment, coherent characters, professional lighting.');
  if(!prompt){$('videoStatus').textContent='Escribe una descripción visual.';return;}
  const btn=$('generateVideo');btn.disabled=true;const original=btn.textContent;
