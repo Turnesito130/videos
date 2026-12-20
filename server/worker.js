@@ -105,7 +105,7 @@ export default {
       if (request.method !== "GET") return json({error:"Method not allowed"},405,cors);
       if (!env.MINIMAX_API_KEY) return json({error:"The server has no MINIMAX_API_KEY configured"},503,cors);
       const taskId = url.pathname.slice("/api/video/".length);
-      if (!/^\\d{8,30}$/.test(taskId)) return json({error:"Invalid task ID"},400,cors);
+      if (!/^\d{8,30}$/.test(taskId)) return json({error:"Invalid task ID"},400,cors);
       try {
         const response = await fetch("https://api.minimax.io/v2/query/video_generation/"+encodeURIComponent(taskId),{
           method:"GET",headers:{"Authorization":"Bearer "+env.MINIMAX_API_KEY}
