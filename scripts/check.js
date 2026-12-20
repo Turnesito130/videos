@@ -24,7 +24,7 @@ assert.equal(explicit.length, 2, 'Debe detectar dos escenas');
 assert.equal(explicit[0].segments.length, 2, 'Debe separar dos voces');
 assert.equal(explicit[0].segments[1].speaker, 'Alex');
 
-const english = parseScript('SCENE 1 — The mystery\\nNarrator: Why does this happen?\\nAlex: I have no idea.\\n\\nSCENE 2 — The answer\\nNarrator: Let us find out.');
+const english = parseScript('SCENE 1 — The mystery\nNarrator: Why does this happen?\nAlex: I have no idea.\n\nSCENE 2 — The answer\nNarrator: Let us find out.');
 assert.equal(english.length, 2, 'The parser must recognize English SCENE headings');
 assert.equal(english[0].title, 'The mystery');
 assert.equal(english[0].segments.length, 2, 'English scenes must preserve character dialogue');
