@@ -24,6 +24,12 @@ assert.equal(explicit.length, 2, 'Debe detectar dos escenas');
 assert.equal(explicit[0].segments.length, 2, 'Debe separar dos voces');
 assert.equal(explicit[0].segments[1].speaker, 'Alex');
 
+const english = parseScript('SCENE 1 — The mystery\\nNarrator: Why does this happen?\\nAlex: I have no idea.\\n\\nSCENE 2 — The answer\\nNarrator: Let us find out.');
+assert.equal(english.length, 2, 'The parser must recognize English SCENE headings');
+assert.equal(english[0].title, 'The mystery');
+assert.equal(english[0].segments.length, 2, 'English scenes must preserve character dialogue');
+
+
 const paragraphs = parseScript('Primer párrafo.\n\nSegundo párrafo.');
 assert.equal(paragraphs.length, 2, 'Debe separar párrafos en escenas');
 
@@ -32,6 +38,8 @@ assert.ok(js.includes('formatVersion:2'), 'Debe guardar proyectos en formato 2')
 assert.ok(js.includes('function drawMinimalScene'), 'Debe existir el motor minimalista cinematográfico');
 assert.ok(js.includes('function drawCartoonScene'), 'Debe existir el motor de animación 2D cartoon');
 assert.ok(js.includes('function drawArchitectureScene'), 'Debe existir el motor arquitectónico 2.5D');
+assert.ok(html.includes('21m00Tcm4TlvDq8ikWAM'), 'Debe ofrecer la voz femenina Rachel de ElevenLabs');
+assert.ok(html.includes('pNInz6obpgDQGcFmaJgB'), 'Debe ofrecer la voz masculina Adam de ElevenLabs');
 assert.ok(js.includes('function resolveVisualStyle'), 'Debe existir la selección automática de estilo');
 assert.ok(js.includes("visualStyle:s.visualStyle||'auto'"), 'Debe persistir el estilo visual por escena');
 const styleSource = js.slice(js.indexOf('function resolveVisualStyle'), js.indexOf('function drawScene'));
