@@ -12,7 +12,8 @@ This Cloudflare Worker keeps provider API keys on the server. The browser sends 
 3. Add provider keys as encrypted Worker secrets (never commit them):
    `wrangler secret put DEEPGRAM_API_KEY`
    `wrangler secret put ELEVENLABS_API_KEY`
-   You can configure only one provider if you only want to use that provider.
+   `wrangler secret put MINIMAX_API_KEY`
+   Configure only the providers you intend to use.
 4. Set `ALLOWED_ORIGIN` in `wrangler.toml` to the exact origin serving Nucna Studio, then redeploy.
 5. Copy the Worker URL (for example `https://nucna-studio-api.<account>.workers.dev`) into the editor's **URL del servidor seguro** field.
 
@@ -34,7 +35,7 @@ This Cloudflare Worker keeps provider API keys on the server. The browser sends 
 
 ## Current scope
 
-This service adds secure text-to-speech. It does **not** yet generate Hailuo/MiniMax video clips. Video generation is a separate asynchronous API integration and should be added with explicit cost estimates, task polling, and download handling.
+This service provides secure text-to-speech and asynchronous MiniMax H3 video task creation/status lookup. The editor can request and preview individual scene clips; final multi-scene video assembly from those clips is not implemented yet.
 
 
 ## MiniMax / Hailuo video generation
