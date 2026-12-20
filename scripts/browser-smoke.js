@@ -83,11 +83,14 @@ const server = http.createServer((req, res) => {
     assert.equal(project.scenes.length, 3);
     assert.equal(project.scenes[0].title, 'La señal revisada');
     assert.equal(project.scenes[0].visualStyle, 'minimal', 'El proyecto debe guardar el estilo visual de cada escena');
+    assert.ok(project.scenes.every(scene => scene.autoArtwork && typeof scene.autoSvg === 'string' && scene.autoSvg.includes('<svg')), 'El proyecto debe conservar las ilustraciones SVG generadas');
     assert.equal(Object.hasOwn(project, 'apiKey'), false, 'La API key no debe guardarse');
     assert.equal(JSON.stringify(project).includes('SECRET-API-KEY-TEST'), false, 'El secreto no debe aparecer en el JSON');
 
     await page.locator('#projectFile').setInputFiles(downloadPath);
     await page.waitForFunction(() => document.querySelector('#status').textContent.includes('Proyecto abierto'));
+    await page.waitForFunction(() => scenes.every(scene => !scene.autoArtwork || !!scene.imageBitmap));
+    assert.equal(await page.evaluate(() => scenes.filter(scene => scene.autoArtwork && scene.imageBitmap).length), 3, 'Las ilustraciones deben reconstruirse al reabrir el proyecto');
     assert.match(await page.locator('#sceneEditor input').first().inputValue(), /La señal revisada/);
 
     await page.locator('#format').selectOption('portrait');
