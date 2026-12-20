@@ -21,6 +21,8 @@ jobs:
         run: node scripts/check.js
       - name: Validate secure speech Worker syntax
         run: node --input-type=module --check < server/worker.js
+      - name: Test secure Worker routes with mocked providers
+        run: node scripts/worker-smoke.js
       - name: Install browser test runner
         run: npm install --no-save playwright@1.56.1
       - name: Install Chromium
