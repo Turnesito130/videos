@@ -15,8 +15,8 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 - Dirección individual de escenas: título y diálogos editables, añadir líneas y escenas, pausa final, zoom/panorámica, fundido o corte, reordenar y eliminar escenas.
 - Audio propio: pista de música de fondo y efectos de sonido individuales por escena (archivos locales de audio).
 - Guardar y abrir proyectos `.json`, conservando escenas editadas, diálogos, orden, imágenes, efectos, música, voces asignadas y ajustes. También puede abrir proyectos antiguos de formato 1. La clave API nunca se guarda.
-- Generación de narración con ElevenLabs usando una API key que introduce el usuario.
-- Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna un Voice ID de ElevenLabs.
+- Generación de narración mediante Deepgram Aura-2 o ElevenLabs a través de un Cloudflare Worker seguro.
+- Voces distintas por personaje: escribe cada diálogo como `Personaje: texto` y asigna un Voice ID compatible con el motor elegido.
 - Subtítulos que cambian siguiendo cada fragmento de diálogo durante la exportación.
 - Validación de guion y bloqueo de generación de voces duplicada; los cambios de diálogo o Voice ID invalidan el audio anterior para evitar exportar voces desactualizadas.
 - Exportación con limpieza de recursos, gestión de errores y botón de detención funcional. El botón de exportar solo se activa cuando todas las voces corresponden al guion y se desactiva al editar diálogos o cambiar Voice IDs.
@@ -31,11 +31,11 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 3. Pulsa Crear escenas.
 4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, elegir estilo visual automático, minimalista o arquitectónico, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
 5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje. Puedes subir música de fondo y efectos de sonido por escena.
-6. Si quieres narración IA, introduce tu API key de ElevenLabs y pulsa Generar narración.
+6. Configura la URL del Cloudflare Worker y selecciona Deepgram o ElevenLabs. Las claves del proveedor se guardan como secretos en el Worker. Pulsa Generar narración.
 7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
 8. Elige el formato y pulsa Exportar WebM. Si quieres MP4, pulsa Convertir a MP4 después de exportar.
 
-Sin una API key puedes probar la voz del navegador, pero esa voz de prueba no se incorpora al archivo exportado.
+Sin un Worker desplegado y sus secretos configurados no se puede generar voz IA real.
 
 ## Voces: limitación importante
 
@@ -43,8 +43,8 @@ El guion admite líneas `Personaje: diálogo`. El estudio detecta los nombres y 
 
 ## Privacidad y costes
 
-- La clave API se introduce en el navegador y no se guarda en GitHub ni en el repositorio.
-- La clave se envía directamente desde el navegador a ElevenLabs para generar audio. No compartas tu clave ni la incluyas en archivos del proyecto.
+- Las claves API se guardan como secretos de Cloudflare Worker y no se exponen al navegador, al repositorio ni al JSON del proyecto.
+- El navegador envía texto y selección de voz al Worker; el Worker llama al proveedor de voz.
 - Generar voz puede consumir créditos de ElevenLabs. No se garantiza que el uso sea gratuito; revisa los límites y precios de tu cuenta antes de confirmar.
 - El procesamiento del vídeo se realiza localmente en el navegador.
 
@@ -74,7 +74,7 @@ GitHub Actions ejecuta:
 - `scripts/check.js`: sintaxis JavaScript, IDs HTML, referencias a elementos, parser de escenas, detección automática de estilos y controles principales.
 - `scripts/browser-smoke.js`: prueba Chromium real de carga, creación de escenas, detección de personajes, edición, invalidación de voces antiguas, guardado y reapertura de proyectos, privacidad de la API key, selector de formato, selección y persistencia de estilos visuales, renderizado de ambos motores y exportación WebM con audio sintético de prueba.
 
-La prueba WebM no consume créditos de ElevenLabs. La conversión MP4 con FFmpeg WebAssembly y la generación de voz real de ElevenLabs siguen necesitando una prueba manual en navegador con conexión y una cuenta/API key válida.
+La prueba WebM no consume créditos de voz. La generación real de voz necesita un Worker desplegado y una cuenta válida del proveedor. La conversión MP4 con FFmpeg WebAssembly sigue necesitando una prueba manual.
 
 ## Publicar con GitHub Pages
 
