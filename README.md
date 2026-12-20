@@ -2,7 +2,7 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual · versión 1.1
+## Estado actual · versión 1.2
 
 - Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
 - Nombre de proyecto persistente en archivos JSON y nombres de exportación WebM/MP4 personalizados.
