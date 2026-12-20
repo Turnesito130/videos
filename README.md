@@ -100,3 +100,10 @@ Nucna Studio ahora permite seleccionar **Deepgram Aura-2** o **ElevenLabs** desd
 La clave nunca se incluye en el HTML ni en el JSON del proyecto. Las llamadas a los proveedores se hacen desde el Worker. El uso de los proveedores puede consumir créditos.
 
 **Importante:** esta integración añade voz IA protegida; todavía no integra la generación de clips de vídeo Hailuo/MiniMax. El motor visual del navegador sigue siendo el generador Canvas/SVG descrito en las limitaciones anteriores. No se debe confundir con vídeo generativo.
+
+
+## Generación de vídeo con MiniMax / Hailuo
+
+El Worker seguro incluye endpoints asíncronos de MiniMax H3: crea una tarea con `POST /api/video` y consulta su progreso con `GET /api/video/{task_id}`. Para activarlo, despliega el Worker y configura el secreto `MINIMAX_API_KEY`. Revisa antes el coste por segundo y la resolución en la consola de MiniMax: no es un servicio ilimitado ni debe considerarse gratuito.
+
+Esta primera integración admite texto a vídeo y devuelve la URL del clip terminado. La entrada de imágenes de referencia, la continuidad de personajes y el montaje automático de todos los clips en una única película todavía requieren desarrollo. El Worker debe protegerse con límites de uso antes de compartirlo públicamente; CORS por sí solo no impide llamadas externas.
