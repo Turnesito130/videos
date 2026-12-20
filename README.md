@@ -2,9 +2,9 @@
 
 Nucna Studio es un prototipo web para convertir un guion en una secuencia animada con imágenes por escena, narración multivoces y exportación de vídeo.
 
-## Estado actual · versión 1.4
+## Estado actual · versión 1.5
 
-- Editor de guion con separación de escenas por encabezados ESCENA o bloques de texto.
+- Editor de guion con separación de escenas por encabezados ESCENA o SCENE, y detección de Narrador/Narrator y personajes.
 - Nombre de proyecto persistente en archivos JSON y nombres de exportación WebM/MP4 personalizados.
 - Estimación de duración basada en el número de palabras de los diálogos y las pausas de cada escena.
 - Previsualización animada en formatos 16:9, 9:16 y 1:1.
@@ -31,7 +31,7 @@ Nucna Studio es un prototipo web para convertir un guion en una secuencia animad
 3. Pulsa Crear escenas.
 4. En cada escena, añade una imagen desde tu dispositivo o busca una en Wikimedia Commons. Revisa la licencia y atribución de cada imagen antes de publicar. En el editor puedes modificar el título, editar quién habla y su texto, añadir diálogos o escenas, elegir estilo visual automático, minimalista o arquitectónico, ajustar movimiento, transición, pausa, efectos y orden. Puedes guardar el proyecto y abrirlo más tarde.
 5. Para voces distintas, escribe los diálogos como `Alex: Hola` o `Narrador: La puerta se abrió` y asigna un Voice ID a cada personaje. Puedes subir música de fondo y efectos de sonido por escena.
-6. Configura la URL del Cloudflare Worker y selecciona Deepgram o ElevenLabs. Para ElevenLabs puedes probar Rachel (narradora tranquila) o Adam (voz masculina natural); necesitas tu propia clave API de ElevenLabs guardada como secreto en Cloudflare. Pulsa Generar narración.
+6. Configura la URL del Cloudflare Worker y selecciona Deepgram o ElevenLabs. Para ElevenLabs puedes probar Rachel (narradora tranquila) o Adam (voz masculina natural); necesitas tu propia clave API de ElevenLabs guardada como secreto en Cloudflare. Pulsa Generar narración. El botón Cargar ejemplo ofrece ahora un guion de curiosidades en inglés.
 7. Lee la confirmación de uso de créditos y acepta solo si quieres continuar.
 8. Elige el formato y pulsa Exportar WebM. Si quieres MP4, pulsa Convertir a MP4 después de exportar.
 
